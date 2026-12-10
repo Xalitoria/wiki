@@ -47,20 +47,20 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       expressiveCode: {
-        themes: ['rose-pine', 'gruvbox-light-soft'],
+        themes: ['catppuccin-mocha', 'gruvbox-light-soft'],
         styleOverrides: {
           borderColor: 'var(--sl-color-gray-5)',
           codeBackground: ({ theme }) =>
-            theme.type === 'light' ? '#e4dad1' : '#211a26',
+            theme.type === 'light' ? '#c7bcd0' : '#251d2e',
           frames: {
             editorTabBarBackground: ({ theme }) =>
-              theme.type === 'light' ? '#dcd0c6' : '#281f2e',
+              theme.type === 'light' ? '#bfb3c9' : '#2d2338',
             editorActiveTabBackground: ({ theme }) =>
-              theme.type === 'light' ? '#e4dad1' : '#211a26',
+              theme.type === 'light' ? '#c7bcd0' : '#251d2e',
             terminalTitlebarBackground: ({ theme }) =>
-              theme.type === 'light' ? '#dcd0c6' : '#281f2e',
+              theme.type === 'light' ? '#bfb3c9' : '#2d2338',
             terminalBackground: ({ theme }) =>
-              theme.type === 'light' ? '#e4dad1' : '#211a26',
+              theme.type === 'light' ? '#c7bcd0' : '#251d2e',
           },
         },
         shiki: {

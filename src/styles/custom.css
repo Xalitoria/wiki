@@ -1,111 +1,116 @@
 /*
- * Xalitoria Wiki theme — centered on the Royal Purple (#682c90) and
- * Berry Magenta (#a0005c) facets of the Xalitoria logo.
+ * Xalitoria Wiki theme — soft pastel purple palette centered on the
+ * Royal Purple (#682c90) facet of the Xalitoria logo.
  *
- * Dark mode: warm plum-charcoal surfaces with soft orchid-rose accents.
- * Light mode: Gruvbox-soft parchment brightness (~0.77 luminance) with
- * deep purple-crimson accents to eliminate white glare.
+ * Dark mode: muted twilight-plum surfaces with pastel lavender accents.
+ * Light mode: dimmed pastel lilac-stone surfaces (~0.62 luminance, softer
+ * than Gruvbox Light Soft) with dusty amethyst accents for glare-free reading.
  * Every text/surface pair passes WCAG AA (most pass AAA >= 7:1).
  */
 
 :root {
-  /* Primary brand accent (Royal Purple + Berry Magenta -> soft Orchid-Rose) */
-  --sl-color-accent-low: #321a36;
-  --sl-color-accent: #8c3082;
-  --sl-color-accent-high: #e6a4db;
+  /* Primary brand accent (soft pastel lavender / wisteria) */
+  --sl-color-accent-low: #302242;
+  --sl-color-accent: #9b77c7;
+  --sl-color-accent-high: #d5b4f0;
 
-  /* Warm plum-charcoal neutrals (zero cold blue glare) */
-  --sl-color-white: #faf5fb;
-  --sl-color-gray-1: #f2ebf3;
-  --sl-color-gray-2: #e8dfe9;
-  --sl-color-gray-3: #ad9db7;
-  --sl-color-gray-4: #6c5c75;
-  --sl-color-gray-5: #34293b;
-  --sl-color-gray-6: #231c28;
-  --sl-color-black: #1a151e;
+  /* Muted twilight-plum neutrals (pure purple hue, soft pastel balance) */
+  --sl-color-white: #f6f1fa;
+  --sl-color-gray-1: #efe9f6;
+  --sl-color-gray-2: #eae2f2;
+  --sl-color-gray-3: #b8a6cc;
+  --sl-color-gray-4: #6d5d80;
+  --sl-color-gray-5: #372c45;
+  --sl-color-gray-6: #292033;
+  --sl-color-black: #1f1826;
 
-  /* Starlight admonition tokens (purple, berry-rose, warm ochre, ruby) */
-  --sl-color-blue-low: #271c36;
-  --sl-color-blue: #8e5ec4;
-  --sl-color-blue-high: #caa8f5;
+  --sl-color-text-invert: #1f1826;
 
-  --sl-color-purple-low: #331728;
-  --sl-color-purple: #b83276;
-  --sl-color-purple-high: #f49ac4;
+  /* Starlight admonition tokens (pastel lavender, orchid, apricot, soft rose) */
+  --sl-color-blue-low: #292038;
+  --sl-color-blue: #9677c9;
+  --sl-color-blue-high: #cfb3f2;
 
-  --sl-color-orange-low: #2e2217;
-  --sl-color-orange: #cc8b33;
-  --sl-color-orange-high: #f0c078;
+  --sl-color-purple-low: #31213a;
+  --sl-color-purple: #b380cf;
+  --sl-color-purple-high: #e2b5f0;
 
-  --sl-color-red-low: #36171d;
-  --sl-color-red: #d13b56;
-  --sl-color-red-high: #f792a3;
+  --sl-color-orange-low: #30271e;
+  --sl-color-orange: #c99c5e;
+  --sl-color-orange-high: #f0cc96;
 
-  /* Subtle hero halo blending logo Royal Purple and Berry Magenta */
+  --sl-color-red-low: #332129;
+  --sl-color-red: #c4748a;
+  --sl-color-red-high: #eda8ba;
+
+  /* Soft lavender hero halo */
   --xali-hero-glow: radial-gradient(
     ellipse 62% 52% at 50% 0%,
-    rgba(104, 44, 144, 0.28),
-    rgba(160, 0, 92, 0.14) 50%,
+    rgba(164, 122, 219, 0.22),
+    rgba(196, 152, 232, 0.09) 52%,
     transparent 78%
   );
-  --xali-card-bg: #221b27;
-  --xali-card-hover-border: #c96bb8;
-  --xali-btn-hover-bg: #a0005c;
-  --xali-btn-text: #faf5fb;
+  --xali-card-bg: #271f30;
+  --xali-card-hover-border: #bfa0e6;
+  --xali-btn-bg: #cda8ed;
+  --xali-btn-hover-bg: #dcbef5;
+  --xali-btn-text: #1f1826;
 }
 
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
-  /* Primary brand accent (deep Royal Purple / Berry Crimson, >= 6.7:1 contrast) */
-  --sl-color-accent-low: #dfd0dc;
-  --sl-color-accent: #7d1b64;
-  --sl-color-accent-high: #5c1359;
+  /* Primary brand accent (dusty royal violet / muted amethyst) */
+  --sl-color-accent-low: #c6b7d4;
+  --sl-color-accent: #5d3182;
+  --sl-color-accent-high: #462266;
 
-  /* Gruvbox-soft warm parchment neutrals (no stark white glare) */
-  --sl-color-white: #1a1116;
-  --sl-color-gray-1: #21171c;
-  --sl-color-gray-2: #2b2025;
-  --sl-color-gray-3: #59494c;
-  --sl-color-gray-4: #8a7970;
-  --sl-color-gray-5: #c7b8ac;
-  --sl-color-gray-6: #dfd3c9;
-  --sl-color-gray-7: #e2d7ce;
-  --sl-color-black: #ebe2da;
+  /* Dimmed pastel lilac-stone neutrals (~0.62 luminance, low glare) */
+  --sl-color-white: #181120;
+  --sl-color-gray-1: #201729;
+  --sl-color-gray-2: #261d2e;
+  --sl-color-gray-3: #4c3e59;
+  --sl-color-gray-4: #766785;
+  --sl-color-gray-5: #b5a7c2;
+  --sl-color-gray-6: #c6bacd;
+  --sl-color-gray-7: #cabfd1;
+  --sl-color-black: #d5cbd9;
 
-  --sl-color-bg-nav: #e2d7ce;
-  --sl-color-bg-sidebar: #e4dad1;
-  --sl-color-bg-inline-code: #dfd3c9;
-  --sl-color-hairline-light: #d2c5ba;
-  --sl-color-hairline-shade: #c7b8ac;
-  --sl-color-backdrop-overlay: hsla(320, 18%, 20%, 0.55);
+  --sl-color-text-invert: #f3edf7;
+  --sl-color-bg-nav: #c6bacd;
+  --sl-color-bg-sidebar: #cabfd1;
+  --sl-color-bg-inline-code: #c3b7cb;
+  --sl-color-hairline-light: #bdb0c7;
+  --sl-color-hairline-shade: #b1a3bd;
+  --sl-color-backdrop-overlay: hsla(276, 18%, 20%, 0.55);
 
-  /* Light-mode admonition tokens (Gruvbox-muted surfaces, deep readable text) */
-  --sl-color-blue-low: #e1d6e6;
-  --sl-color-blue: #682c90;
-  --sl-color-blue-high: #4f1d70;
+  /* Light-mode admonition tokens (soft dusty pastel fills, deep ink) */
+  --sl-color-blue-low: #c6bad9;
+  --sl-color-blue: #6e4f9e;
+  --sl-color-blue-high: #44236b;
 
-  --sl-color-purple-low: #e8d4df;
-  --sl-color-purple: #9c0d5d;
-  --sl-color-purple-high: #7a0748;
+  --sl-color-purple-low: #cdb9d6;
+  --sl-color-purple: #85529e;
+  --sl-color-purple-high: #56236b;
 
-  --sl-color-orange-low: #e9dcc6;
-  --sl-color-orange: #a6600a;
-  --sl-color-orange-high: #754203;
+  --sl-color-orange-low: #d4c5b2;
+  --sl-color-orange: #9c6e32;
+  --sl-color-orange-high: #5a390d;
 
-  --sl-color-red-low: #ead4d5;
-  --sl-color-red: #a82032;
-  --sl-color-red-high: #7d1221;
+  --sl-color-red-low: #d4bcc4;
+  --sl-color-red: #9e4f66;
+  --sl-color-red-high: #692338;
 
   --xali-hero-glow: radial-gradient(
     ellipse 62% 52% at 50% 0%,
-    rgba(104, 44, 144, 0.14),
-    rgba(160, 0, 92, 0.1) 50%,
+    rgba(116, 74, 166, 0.14),
+    rgba(150, 108, 194, 0.08) 52%,
     transparent 78%
   );
-  --xali-card-bg: #e5dcd3;
-  --xali-card-hover-border: #7d1b64;
-  --xali-btn-hover-bg: #9c0059;
-  --xali-btn-text: #faf4f0;
+  --xali-card-bg: #cdc2d4;
+  --xali-card-hover-border: #673b8c;
+  --xali-btn-bg: #673b8c;
+  --xali-btn-hover-bg: #532b75;
+  --xali-btn-text: #f3edf7;
 }
 
 /* Soft ambient glow on the landing splash page */
@@ -113,10 +118,10 @@
   background: var(--xali-hero-glow);
 }
 
-/* Primary CTA buttons: purple-magenta -> berry crimson on hover */
+/* Primary CTA buttons */
 .sl-link-button.primary {
-  background-color: var(--sl-color-accent);
-  border-color: var(--sl-color-accent);
+  background-color: var(--xali-btn-bg);
+  border-color: var(--xali-btn-bg);
   color: var(--xali-btn-text);
 }
 
@@ -126,7 +131,7 @@
   color: var(--xali-btn-text);
 }
 
-/* Muted card surfaces with crisp purple/berry hover feedback */
+/* Muted card surfaces with soft purple hover feedback */
 .card,
 .sl-link-card {
   background-color: var(--xali-card-bg);
