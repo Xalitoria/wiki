@@ -1,0 +1,92 @@
+---
+title: Xalitoria Wiki
+description: Documentation for Xalitoria's Paper, Folia, and Velocity plugins, extensions, and developer libraries.
+template: splash
+editUrl: false
+hero:
+  title: Xalitoria Documentation
+  tagline: Folia-safe Paper & Velocity plugins, interactive menus, and shared Kotlin libraries for modern Minecraft networks.
+  image:
+    file: ../../assets/xalitoria-logo.svg
+    alt: Xalitoria logo
+  actions:
+    - text: Explore XaliChat
+      link: /xali-chat/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/Xalitoria
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Server Plugins
+
+<CardGrid>
+  <LinkCard
+    title="XaliChat"
+    description="Chat formatting, private messaging, interactive item & inventory embeds, DiscordSRV, announcements, and Velocity relay."
+    href="/xali-chat/"
+  />
+  <LinkCard
+    title="XaliMenu"
+    description="HOCON inventory GUIs, Java 1.21.6+ dialog menus with Bedrock & legacy fallbacks, live web editor, and addon API."
+    href="/xali-menu/"
+  />
+  <LinkCard
+    title="XaliCrates"
+    description="Physical and virtual crates with animated openings, weighted pools, pity & milestone behaviors, and web editor."
+    href="/xali-crates/"
+  />
+  <LinkCard
+    title="XaliFriends"
+    description="Cross-server friends, online presence, jumping, privacy toggles, XaliMenu GUIs with resource packs, and migration."
+    href="/xali-friends/"
+  />
+  <LinkCard
+    title="XaliPlaytime"
+    description="Active playtime tracking, AFK filtering, calendar & rolling leaderboards, Plan integration, and Velocity sync."
+    href="/xali-playtime/"
+  />
+  <LinkCard
+    title="XaliRedeem"
+    description="Condition-gated vouchers, command and item rewards, overflow holding storage, XaliMenu integration, and Java API."
+    href="/xali-redeem/"
+  />
+  <LinkCard
+    title="XaliRefer"
+    description="Playtime-verified player referrals, tiered milestone bonuses, domain tracking, and period leaderboards."
+    href="/xali-refer/"
+  />
+  <LinkCard
+    title="XaliVote"
+    description="NuVotifier and HTTP webhook voting, cumulative milestone rewards, vote parties, and network synchronization."
+    href="/xali-vote/"
+  />
+</CardGrid>
+
+## Extensions
+
+<CardGrid>
+  <LinkCard
+    title="XaliMenu Extensions"
+    description="Official drop-in extensions for XaliMenu including EssentialsX homes, warps, and interactive kit management."
+    href="/xali-menu-ext/"
+  />
+</CardGrid>
+
+## Libraries & Build Tools
+
+<CardGrid>
+  <LinkCard
+    title="XaliUtil"
+    description="Shared Kotlin/Java libraries for Adventure messages, color resolvers, YAML config, Exposed databases, Redis, signed links, and Folia schedulers."
+    href="/xali-util/"
+  />
+  <LinkCard
+    title="xali-gradle"
+    description="Gradle conventions plugin, Paper/Folia/Velocity descriptor and runtime library loader DSL, dev servers, and version catalog."
+    href="/xali-gradle/"
+  />
+</CardGrid>

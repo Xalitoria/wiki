@@ -1,0 +1,57 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import { PROJECTS } from './scripts/projects.mjs';
+
+function buildSidebar() {
+  const byCategory = (cat) =>
+    PROJECTS.filter((p) => p.category === cat).map((p) => ({
+      label: p.name,
+      collapsed: true,
+      items: [{ autogenerate: { directory: p.slug } }],
+    }));
+
+  return [
+    { label: 'Welcome', slug: '' },
+    {
+      label: 'Plugins',
+      items: byCategory('plugins'),
+    },
+    {
+      label: 'Extensions',
+      items: byCategory('extensions'),
+    },
+    {
+      label: 'Libraries & Build Tools',
+      items: byCategory('libraries'),
+    },
+  ];
+}
+
+export default defineConfig({
+  site: 'https://wiki.xalitoria.com',
+  integrations: [
+    starlight({
+      title: 'Xalitoria Wiki',
+      description: 'Official documentation for Xalitoria Paper, Folia, and Velocity plugins, extensions, and Kotlin libraries.',
+      favicon: '/favicon.svg',
+      logo: {
+        src: './src/assets/xalitoria-logo.svg',
+        alt: 'Xalitoria',
+      },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/Xalitoria' },
+      ],
+      customCss: ['./src/styles/custom.css'],
+      expressiveCode: {
+        shiki: {
+          langAlias: {
+            hocon: 'hcl',
+          },
+        },
+      },
+      tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
+      sidebar: buildSidebar(),
+      lastUpdated: false,
+    }),
+  ],
+});

@@ -1,0 +1,40 @@
+/* Xalitoria purple/magenta brand palette */
+:root {
+  --sl-color-accent-low: #2b133d;
+  --sl-color-accent: #a855f7;
+  --sl-color-accent-high: #e9d5ff;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eceef2;
+  --sl-color-gray-2: #c2c5d0;
+  --sl-color-gray-3: #8a8f9e;
+  --sl-color-gray-4: #565b6c;
+  --sl-color-gray-5: #353946;
+  --sl-color-gray-6: #222530;
+  --sl-color-black: #15171f;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f3e8ff;
+  --sl-color-accent: #9333ea;
+  --sl-color-accent-high: #4c1d95;
+  --sl-color-white: #17181c;
+  --sl-color-gray-1: #24272f;
+  --sl-color-gray-2: #353844;
+  --sl-color-gray-3: #545869;
+  --sl-color-gray-4: #888c9c;
+  --sl-color-gray-5: #c0c2cb;
+  --sl-color-gray-6: #eceef2;
+  --sl-color-gray-7: #f6f7f9;
+  --sl-color-black: #ffffff;
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content td code,
+.sl-markdown-content th code {
+  word-break: break-word;
+}
