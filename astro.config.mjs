@@ -48,13 +48,14 @@ export default defineConfig({
       customCss: [
         '@fontsource-variable/jetbrains-mono',
         '@fontsource-variable/jetbrains-mono/wght-italic.css',
+        '@fontsource-variable/fira-code',
         './src/styles/custom.css',
       ],
       expressiveCode: {
         themes: ['catppuccin-mocha', 'gruvbox-light-soft'],
         styleOverrides: {
           codeFontFamily:
-            "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+            "'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code Variable', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           borderColor: 'var(--sl-color-gray-5)',
           codeBackground: ({ theme }) =>
             theme.type === 'light' ? '#b5b8cc' : '#251d2e',

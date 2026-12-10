@@ -9,9 +9,9 @@
  */
 
 :root {
-  /* Crisp self-hosted JetBrains Mono typography across prose and code */
-  --sl-font: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --sl-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Crisp self-hosted JetBrains Mono typography with Fira Code fallback */
+  --sl-font: 'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code Variable', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sl-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code Variable', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sl-text-body: 0.9375rem;
   --sl-line-height: 1.7;
   --sl-sidebar-width: 17rem;
