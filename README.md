@@ -30,3 +30,7 @@ Custom domain (`public/CNAME`):
 | Record type | Host | Value |
 |---|---|---|
 | `CNAME` | `wiki` | `xalitoria.github.io` |
+
+## License
+
+Copyright (C) 2026 Xalitoria. Licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`), see [`LICENSE`](LICENSE).
