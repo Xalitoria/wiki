@@ -57,6 +57,7 @@ export default defineConfig({
           codeFontFamily:
             "'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code Variable', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           borderColor: 'var(--sl-color-gray-5)',
+          borderRadius: '0.45rem',
           codeBackground: ({ theme }) =>
             theme.type === 'light' ? '#b5b8cc' : '#251d2e',
           frames: {
@@ -64,6 +65,8 @@ export default defineConfig({
               theme.type === 'light' ? '#aaadc4' : '#2d2338',
             editorActiveTabBackground: ({ theme }) =>
               theme.type === 'light' ? '#b5b8cc' : '#251d2e',
+            editorActiveTabIndicatorTopColor: ({ theme }) =>
+              theme.type === 'light' ? '#46358f' : '#cda8ed',
             terminalTitlebarBackground: ({ theme }) =>
               theme.type === 'light' ? '#aaadc4' : '#2d2338',
             terminalBackground: ({ theme }) =>

@@ -164,10 +164,27 @@ code {
   border-color: var(--xali-card-hover-border);
 }
 
-/* Inline code readability */
-.sl-markdown-content :not(pre) > code {
+/* Inline code readability — softer framing so dense paragraphs stay airy */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
   border-radius: 0.25rem;
-  border: 1px solid var(--sl-color-gray-5);
+  border: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 60%, transparent);
+  padding: 0.1em 0.36em;
+  font-size: 0.87em;
+}
+
+/* Clear section hierarchy for quick scanning on long reference pages */
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  margin-top: 2.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  margin-top: 1.65rem;
+}
+
+.sl-markdown-content :is(ul, ol):not(:where(.not-content *)) > li + li {
+  margin-top: 0.35rem;
 }
 
 /* Compact right TOC sidebar and balanced wide-screen content margins */
@@ -194,14 +211,52 @@ code {
   }
 }
 
-/* Comfortable table spacing */
-.sl-markdown-content table {
+/* Crisp, scannable reference tables */
+.sl-markdown-content table:not(:where(.not-content *)) {
   display: table;
   width: 100%;
-  font-size: var(--sl-text-sm);
+  font-size: 0.85rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.45rem;
+  overflow: hidden;
+}
+
+.sl-markdown-content thead th:not(:where(.not-content *)) {
+  background-color: var(--sl-color-gray-6);
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  padding: 0.55rem 0.8rem;
+  font-weight: 650;
+  vertical-align: bottom;
+}
+
+.sl-markdown-content tbody td:not(:where(.not-content *)) {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+  vertical-align: top;
+}
+
+.sl-markdown-content tbody tr:last-child td:not(:where(.not-content *)) {
+  border-bottom: none;
+}
+
+.sl-markdown-content tbody tr:nth-child(even):not(:where(.not-content *)) {
+  background-color: color-mix(in srgb, var(--sl-color-gray-6) 35%, transparent);
+}
+
+.sl-markdown-content tbody tr:hover:not(:where(.not-content *)) {
+  background-color: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent);
 }
 
 .sl-markdown-content td code,
 .sl-markdown-content th code {
   word-break: break-word;
+}
+
+@media (max-width: 50rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+  }
 }

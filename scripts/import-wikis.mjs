@@ -98,6 +98,22 @@ function extractDescription(body, fallback) {
   return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:!?-]+$/, '')}...`;
 }
 
+function parseFileLabel(line) {
+  const patterns = [
+    /^(\s*)(?:\*\*File:?\*\*|\*\*FILE:?\*\*)\s+`([^`]+)`(?:\s+\*?(\([^)]+\))\*?)?\s*:?\s*$/,
+    /^(\s*)\*\*`([^`\s]+(?:\/[^`\s]*|\.[A-Za-z0-9_-]+))`\*\*(?:\s+\*?(\([^)]+\))\*?)?\s*:?\s*$/,
+    /^(\s*)`([^`\s]+(?:\/[^`\s]*|\.[A-Za-z0-9_-]+))`(?:\s+\*?(\([^)]+\))\*?)?\s*:?\s*$/,
+  ];
+  for (const pat of patterns) {
+    const m = line.match(pat);
+    if (m) {
+      const label = m[3] ? `${m[2]} ${m[3]}` : m[2];
+      return { indent: m[1], label };
+    }
+  }
+  return null;
+}
+
 function convertAlertsAndLinks(markdown, project, validPageBases) {
   const lines = markdown.split('\n');
   const out = [];
@@ -106,15 +122,41 @@ function convertAlertsAndLinks(markdown, project, validPageBases) {
 
   while (i < lines.length) {
     const line = lines[i];
-    const fenceMatch = line.match(/^(\s*)(`{3,}|~{3,})/);
+    const fenceMatch = line.match(/^(\s*)(`{3,}|~{3,})(.*)$/);
 
     if (fence) {
       out.push(line);
-      if (fenceMatch && fenceMatch[2][0] === fence[0] && fenceMatch[2].length >= fence.length) {
+      if (fenceMatch && fenceMatch[2][0] === fence[0] && fenceMatch[2].length >= fence.length && fenceMatch[3].trim() === '') {
         fence = null;
       }
       i++;
       continue;
+    }
+
+    // Promote a standalone **File:** `path` label right before a code fence into Expressive Code's title="...".
+    const fileLabel = parseFileLabel(line);
+    if (fileLabel) {
+      let nextIdx = i + 1;
+      if (nextIdx < lines.length && lines[nextIdx].trim() === '') {
+        nextIdx++;
+      }
+      if (nextIdx < lines.length) {
+        const nextFence = lines[nextIdx].match(/^(\s*)(`{3,}|~{3,})(.*)$/);
+        if (nextFence && nextFence[1].length === fileLabel.indent.length) {
+          const rawInfo = nextFence[3].trim();
+          const hasTitle = /\btitle=/.test(rawInfo);
+          const safeTitle = fileLabel.label.replace(/"/g, '\\"');
+          const newInfo = hasTitle
+            ? rawInfo
+            : rawInfo
+              ? `${rawInfo} title="${safeTitle}"`
+              : `text title="${safeTitle}"`;
+          fence = nextFence[2];
+          out.push(`${nextFence[1]}${nextFence[2]}${newInfo}`);
+          i = nextIdx + 1;
+          continue;
+        }
+      }
     }
 
     if (fenceMatch) {
