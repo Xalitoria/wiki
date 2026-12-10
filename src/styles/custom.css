@@ -59,58 +59,58 @@
 
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
-  /* Primary brand accent (vibrant pastel-paired amethyst violet) */
-  --sl-color-accent-low: #c9abde;
-  --sl-color-accent: #642793;
-  --sl-color-accent-high: #4c1b72;
+  /* Primary brand accent (cool dusty iris / slate-violet) */
+  --sl-color-accent-low: #bab2d6;
+  --sl-color-accent: #4b378d;
+  --sl-color-accent-high: #37266d;
 
-  /* Dimmed pastel lavender neutrals (~0.60 luminance, richer lilac tint) */
-  --sl-color-white: #180f24;
-  --sl-color-gray-1: #211530;
-  --sl-color-gray-2: #281b38;
-  --sl-color-gray-3: #4e3966;
-  --sl-color-gray-4: #7a5991;
-  --sl-color-gray-5: #b79fc9;
-  --sl-color-gray-6: #c7b2d7;
-  --sl-color-gray-7: #cbb8d9;
-  --sl-color-black: #d5c6e1;
+  /* Dimmed cool blue-gray-purple (slate-periwinkle, ~0.60 luminance) */
+  --sl-color-white: #131121;
+  --sl-color-gray-1: #1b182c;
+  --sl-color-gray-2: #221f36;
+  --sl-color-gray-3: #474361;
+  --sl-color-gray-4: #6b648a;
+  --sl-color-gray-5: #aaa4c1;
+  --sl-color-gray-6: #bcb7d0;
+  --sl-color-gray-7: #c0bcd3;
+  --sl-color-black: #cdc9dc;
 
-  --sl-color-text-invert: #f5effc;
-  --sl-color-bg-nav: #c7b2d7;
-  --sl-color-bg-sidebar: #cbb8d9;
-  --sl-color-bg-inline-code: #c4afd4;
-  --sl-color-hairline-light: #bca5cd;
-  --sl-color-hairline-shade: #b299c4;
-  --sl-color-backdrop-overlay: hsla(275, 28%, 20%, 0.55);
+  --sl-color-text-invert: #f2f1fa;
+  --sl-color-bg-nav: #bcb7d0;
+  --sl-color-bg-sidebar: #c0bcd3;
+  --sl-color-bg-inline-code: #b9b4cd;
+  --sl-color-hairline-light: #afa9c5;
+  --sl-color-hairline-shade: #a49ebc;
+  --sl-color-backdrop-overlay: hsla(252, 20%, 20%, 0.55);
 
-  /* Light-mode admonition tokens (richer pastel tints, crisp dark ink) */
-  --sl-color-blue-low: #c7b2e0;
-  --sl-color-blue: #7134b7;
-  --sl-color-blue-high: #441b74;
+  /* Light-mode admonition tokens (cool muted slate-pastel fills) */
+  --sl-color-blue-low: #bbb8d9;
+  --sl-color-blue: #4e44a7;
+  --sl-color-blue-high: #2e266d;
 
-  --sl-color-purple-low: #d2b2de;
-  --sl-color-purple: #9336b5;
-  --sl-color-purple-high: #5b1d72;
+  --sl-color-purple-low: #c7b9d8;
+  --sl-color-purple: #7043a3;
+  --sl-color-purple-high: #45256a;
 
-  --sl-color-orange-low: #dec9ab;
-  --sl-color-orange: #a97328;
-  --sl-color-orange-high: #5e3c0d;
+  --sl-color-orange-low: #d7c8b1;
+  --sl-color-orange: #9b7131;
+  --sl-color-orange-high: #593d12;
 
-  --sl-color-red-low: #deb5c1;
-  --sl-color-red: #b03b5e;
-  --sl-color-red-high: #711e37;
+  --sl-color-red-low: #d6bac1;
+  --sl-color-red: #a34359;
+  --sl-color-red-high: #6a2535;
 
   --xali-hero-glow: radial-gradient(
     ellipse 62% 52% at 50% 0%,
-    rgba(118, 56, 178, 0.2),
-    rgba(154, 88, 214, 0.11) 52%,
+    rgba(88, 72, 158, 0.18),
+    rgba(116, 98, 184, 0.09) 52%,
     transparent 78%
   );
-  --xali-card-bg: #cebbdc;
-  --xali-card-hover-border: #702d9f;
-  --xali-btn-bg: #702d9f;
-  --xali-btn-hover-bg: #5b1f86;
-  --xali-btn-text: #f5effc;
+  --xali-card-bg: #c4bfd6;
+  --xali-card-hover-border: #543d96;
+  --xali-btn-bg: #543d96;
+  --xali-btn-hover-bg: #412c7e;
+  --xali-btn-text: #f2f1fa;
 }
 
 /* Soft ambient glow on the landing splash page */

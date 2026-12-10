@@ -51,16 +51,16 @@ export default defineConfig({
         styleOverrides: {
           borderColor: 'var(--sl-color-gray-5)',
           codeBackground: ({ theme }) =>
-            theme.type === 'light' ? '#c9b5d7' : '#251d2e',
+            theme.type === 'light' ? '#beb9d0' : '#251d2e',
           frames: {
             editorTabBarBackground: ({ theme }) =>
-              theme.type === 'light' ? '#c1a9d2' : '#2d2338',
+              theme.type === 'light' ? '#b4aeca' : '#2d2338',
             editorActiveTabBackground: ({ theme }) =>
-              theme.type === 'light' ? '#c9b5d7' : '#251d2e',
+              theme.type === 'light' ? '#beb9d0' : '#251d2e',
             terminalTitlebarBackground: ({ theme }) =>
-              theme.type === 'light' ? '#c1a9d2' : '#2d2338',
+              theme.type === 'light' ? '#b4aeca' : '#2d2338',
             terminalBackground: ({ theme }) =>
-              theme.type === 'light' ? '#c9b5d7' : '#251d2e',
+              theme.type === 'light' ? '#beb9d0' : '#251d2e',
           },
         },
         shiki: {
