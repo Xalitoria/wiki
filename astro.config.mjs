@@ -47,6 +47,22 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       expressiveCode: {
+        themes: ['rose-pine', 'gruvbox-light-soft'],
+        styleOverrides: {
+          borderColor: 'var(--sl-color-gray-5)',
+          codeBackground: ({ theme }) =>
+            theme.type === 'light' ? '#e4dad1' : '#211a26',
+          frames: {
+            editorTabBarBackground: ({ theme }) =>
+              theme.type === 'light' ? '#dcd0c6' : '#281f2e',
+            editorActiveTabBackground: ({ theme }) =>
+              theme.type === 'light' ? '#e4dad1' : '#211a26',
+            terminalTitlebarBackground: ({ theme }) =>
+              theme.type === 'light' ? '#dcd0c6' : '#281f2e',
+            terminalBackground: ({ theme }) =>
+              theme.type === 'light' ? '#e4dad1' : '#211a26',
+          },
+        },
         shiki: {
           langAlias: {
             hocon: 'hcl',

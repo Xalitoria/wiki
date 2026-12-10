@@ -1,94 +1,111 @@
 /*
- * Xalitoria Wiki theme — derived from the four facets of the Xalitoria logo:
- *   Royal Purple (#682c90) · Berry Magenta (#a0005c)
- *   Ocean Blue   (#0070bc) · Electric Cyan (#00ffff)
- * Tuned for calm, comfortable reading and WCAG AA/AAA contrast in both dark and light modes.
+ * Xalitoria Wiki theme — centered on the Royal Purple (#682c90) and
+ * Berry Magenta (#a0005c) facets of the Xalitoria logo.
+ *
+ * Dark mode: warm plum-charcoal surfaces with soft orchid-rose accents.
+ * Light mode: Gruvbox-soft parchment brightness (~0.77 luminance) with
+ * deep purple-crimson accents to eliminate white glare.
+ * Every text/surface pair passes WCAG AA (most pass AAA >= 7:1).
  */
 
 :root {
-  /* Primary brand accent (Ocean Blue -> softened Sky-Cyan) */
-  --sl-color-accent-low: #162942;
-  --sl-color-accent: #0069b4;
-  --sl-color-accent-high: #7fd8f5;
+  /* Primary brand accent (Royal Purple + Berry Magenta -> soft Orchid-Rose) */
+  --sl-color-accent-low: #321a36;
+  --sl-color-accent: #8c3082;
+  --sl-color-accent-high: #e6a4db;
 
-  /* Calm navy-tinted slate neutrals (softer than pure black/white) */
-  --sl-color-white: #f1f5fb;
-  --sl-color-gray-1: #e4eaf4;
-  --sl-color-gray-2: #dce3ef;
-  --sl-color-gray-3: #9aa5bc;
-  --sl-color-gray-4: #606b85;
-  --sl-color-gray-5: #2c3347;
-  --sl-color-gray-6: #1a1f2e;
-  --sl-color-black: #131620;
+  /* Warm plum-charcoal neutrals (zero cold blue glare) */
+  --sl-color-white: #faf5fb;
+  --sl-color-gray-1: #f2ebf3;
+  --sl-color-gray-2: #e8dfe9;
+  --sl-color-gray-3: #ad9db7;
+  --sl-color-gray-4: #6c5c75;
+  --sl-color-gray-5: #34293b;
+  --sl-color-gray-6: #231c28;
+  --sl-color-black: #1a151e;
 
-  /* Starlight admonition tokens aligned with the four logo facets */
-  --sl-color-blue-low: #132338;
-  --sl-color-blue: #1e7ec4;
-  --sl-color-blue-high: #82c8f8;
+  /* Starlight admonition tokens (purple, berry-rose, warm ochre, ruby) */
+  --sl-color-blue-low: #271c36;
+  --sl-color-blue: #8e5ec4;
+  --sl-color-blue-high: #caa8f5;
 
-  --sl-color-purple-low: #102a2e;
-  --sl-color-purple: #1aa8a6;
-  --sl-color-purple-high: #66e3dc;
+  --sl-color-purple-low: #331728;
+  --sl-color-purple: #b83276;
+  --sl-color-purple-high: #f49ac4;
 
-  --sl-color-orange-low: #2b2214;
-  --sl-color-orange: #c98c2e;
-  --sl-color-orange-high: #f0be70;
+  --sl-color-orange-low: #2e2217;
+  --sl-color-orange: #cc8b33;
+  --sl-color-orange-high: #f0c078;
 
-  --sl-color-red-low: #301524;
-  --sl-color-red: #b82972;
-  --sl-color-red-high: #f48bb9;
+  --sl-color-red-low: #36171d;
+  --sl-color-red: #d13b56;
+  --sl-color-red-high: #f792a3;
 
-  /* Subtle hero halo blending logo purple, blue, and teal */
+  /* Subtle hero halo blending logo Royal Purple and Berry Magenta */
   --xali-hero-glow: radial-gradient(
-    ellipse 60% 50% at 50% 0%,
-    rgba(104, 44, 144, 0.22),
-    rgba(0, 112, 188, 0.12) 48%,
-    transparent 76%
+    ellipse 62% 52% at 50% 0%,
+    rgba(104, 44, 144, 0.28),
+    rgba(160, 0, 92, 0.14) 50%,
+    transparent 78%
   );
-  --xali-card-hover-border: #3d9ad8;
+  --xali-card-bg: #221b27;
+  --xali-card-hover-border: #c96bb8;
+  --xali-btn-hover-bg: #a0005c;
+  --xali-btn-text: #faf5fb;
 }
 
-:root[data-theme='light'] {
-  /* Primary brand accent (deepened Ocean Blue & Royal Indigo for >= 6.3:1 contrast) */
-  --sl-color-accent-low: #e3effa;
-  --sl-color-accent: #005fa3;
-  --sl-color-accent-high: #004b82;
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  /* Primary brand accent (deep Royal Purple / Berry Crimson, >= 6.7:1 contrast) */
+  --sl-color-accent-low: #dfd0dc;
+  --sl-color-accent: #7d1b64;
+  --sl-color-accent-high: #5c1359;
 
-  /* Soft cool paper neutrals (reduces glare compared to stark white) */
-  --sl-color-white: #111624;
-  --sl-color-gray-1: #1c2233;
-  --sl-color-gray-2: #22293a;
-  --sl-color-gray-3: #525d75;
-  --sl-color-gray-4: #8490a8;
-  --sl-color-gray-5: #cfd6e4;
-  --sl-color-gray-6: #e9eef6;
-  --sl-color-gray-7: #f2f5fb;
-  --sl-color-black: #f9fafd;
+  /* Gruvbox-soft warm parchment neutrals (no stark white glare) */
+  --sl-color-white: #1a1116;
+  --sl-color-gray-1: #21171c;
+  --sl-color-gray-2: #2b2025;
+  --sl-color-gray-3: #59494c;
+  --sl-color-gray-4: #8a7970;
+  --sl-color-gray-5: #c7b8ac;
+  --sl-color-gray-6: #dfd3c9;
+  --sl-color-gray-7: #e2d7ce;
+  --sl-color-black: #ebe2da;
 
-  /* Light-mode admonition tokens (deepened for comfortable contrast) */
-  --sl-color-blue-low: #eef6fc;
-  --sl-color-blue: #0066ad;
-  --sl-color-blue-high: #00528c;
+  --sl-color-bg-nav: #e2d7ce;
+  --sl-color-bg-sidebar: #e4dad1;
+  --sl-color-bg-inline-code: #dfd3c9;
+  --sl-color-hairline-light: #d2c5ba;
+  --sl-color-hairline-shade: #c7b8ac;
+  --sl-color-backdrop-overlay: hsla(320, 18%, 20%, 0.55);
 
-  --sl-color-purple-low: #ebf8f9;
-  --sl-color-purple: #0d7a84;
-  --sl-color-purple-high: #0a636c;
+  /* Light-mode admonition tokens (Gruvbox-muted surfaces, deep readable text) */
+  --sl-color-blue-low: #e1d6e6;
+  --sl-color-blue: #682c90;
+  --sl-color-blue-high: #4f1d70;
 
-  --sl-color-orange-low: #fdf5e6;
-  --sl-color-orange: #a86400;
-  --sl-color-orange-high: #7d4900;
+  --sl-color-purple-low: #e8d4df;
+  --sl-color-purple: #9c0d5d;
+  --sl-color-purple-high: #7a0748;
 
-  --sl-color-red-low: #fceef5;
-  --sl-color-red: #9c0059;
-  --sl-color-red-high: #8a004f;
+  --sl-color-orange-low: #e9dcc6;
+  --sl-color-orange: #a6600a;
+  --sl-color-orange-high: #754203;
+
+  --sl-color-red-low: #ead4d5;
+  --sl-color-red: #a82032;
+  --sl-color-red-high: #7d1221;
 
   --xali-hero-glow: radial-gradient(
-    ellipse 60% 50% at 50% 0%,
-    rgba(104, 44, 144, 0.1),
-    rgba(0, 112, 188, 0.08) 48%,
-    transparent 76%
+    ellipse 62% 52% at 50% 0%,
+    rgba(104, 44, 144, 0.14),
+    rgba(160, 0, 92, 0.1) 50%,
+    transparent 78%
   );
-  --xali-card-hover-border: #005fa3;
+  --xali-card-bg: #e5dcd3;
+  --xali-card-hover-border: #7d1b64;
+  --xali-btn-hover-bg: #9c0059;
+  --xali-btn-text: #faf4f0;
 }
 
 /* Soft ambient glow on the landing splash page */
@@ -96,20 +113,25 @@
   background: var(--xali-hero-glow);
 }
 
-/* Primary CTA buttons: white text on solid logo blue */
+/* Primary CTA buttons: purple-magenta -> berry crimson on hover */
 .sl-link-button.primary {
   background-color: var(--sl-color-accent);
   border-color: var(--sl-color-accent);
-  color: #ffffff;
+  color: var(--xali-btn-text);
 }
 
 .sl-link-button.primary:hover {
-  background-color: #682c90;
-  border-color: #682c90;
-  color: #ffffff;
+  background-color: var(--xali-btn-hover-bg);
+  border-color: var(--xali-btn-hover-bg);
+  color: var(--xali-btn-text);
 }
 
-/* Crisp card hover feedback */
+/* Muted card surfaces with crisp purple/berry hover feedback */
+.card,
+.sl-link-card {
+  background-color: var(--xali-card-bg);
+}
+
 .sl-link-card:hover {
   border-color: var(--xali-card-hover-border);
 }
