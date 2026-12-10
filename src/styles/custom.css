@@ -14,7 +14,9 @@
   --sl-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sl-text-body: 0.9375rem;
   --sl-line-height: 1.7;
-  --sl-content-width: 48rem;
+  --sl-sidebar-width: 17rem;
+  --sl-content-width: 72rem;
+  --xali-toc-width: 15.5rem;
 
   /* Primary brand accent (soft pastel lavender / wisteria) */
   --sl-color-accent-low: #302242;
@@ -166,6 +168,30 @@ code {
 .sl-markdown-content :not(pre) > code {
   border-radius: 0.25rem;
   border: 1px solid var(--sl-color-gray-5);
+}
+
+/* Compact right TOC sidebar and balanced wide-screen content margins */
+@media (min-width: 72rem) {
+  [data-has-sidebar][data-has-toc] .right-sidebar-container {
+    width: var(--xali-toc-width);
+    flex: 0 0 var(--xali-toc-width);
+  }
+
+  [data-has-sidebar][data-has-toc] .right-sidebar {
+    width: var(--xali-toc-width);
+    inset-inline-end: 0;
+  }
+
+  [data-has-sidebar][data-has-toc] .right-sidebar-panel .sl-container {
+    width: 100%;
+    max-width: none;
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: calc(100% - var(--xali-toc-width));
+    flex: 1 1 auto;
+    --sl-content-margin-inline: auto;
+  }
 }
 
 /* Comfortable table spacing */
