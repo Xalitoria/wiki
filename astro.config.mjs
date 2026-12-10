@@ -33,9 +33,13 @@ export default defineConfig({
     starlight({
       title: 'Xalitoria Wiki',
       description: 'Official documentation for Xalitoria Paper, Folia, and Velocity plugins, extensions, and Kotlin libraries.',
-      favicon: '/favicon.svg',
+      favicon: '/favicon.png',
+      head: [
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/xalitoria-icon.png' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://wiki.xalitoria.com/xalitoria-icon.png' } },
+      ],
       logo: {
-        src: './src/assets/xalitoria-logo.svg',
+        src: './src/assets/xalitoria-logo.png',
         alt: 'Xalitoria',
       },
       social: [
