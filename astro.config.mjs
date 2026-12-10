@@ -50,6 +50,8 @@ export default defineConfig({
         shiki: {
           langAlias: {
             hocon: 'hcl',
+            conf: 'ini',
+            caddyfile: 'nginx',
           },
         },
       },

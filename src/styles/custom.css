@@ -1,33 +1,126 @@
-/* Xalitoria purple/magenta brand palette */
+/*
+ * Xalitoria Wiki theme — derived from the four facets of the Xalitoria logo:
+ *   Royal Purple (#682c90) · Berry Magenta (#a0005c)
+ *   Ocean Blue   (#0070bc) · Electric Cyan (#00ffff)
+ * Tuned for calm, comfortable reading and WCAG AA/AAA contrast in both dark and light modes.
+ */
+
 :root {
-  --sl-color-accent-low: #2b133d;
-  --sl-color-accent: #a855f7;
-  --sl-color-accent-high: #e9d5ff;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eceef2;
-  --sl-color-gray-2: #c2c5d0;
-  --sl-color-gray-3: #8a8f9e;
-  --sl-color-gray-4: #565b6c;
-  --sl-color-gray-5: #353946;
-  --sl-color-gray-6: #222530;
-  --sl-color-black: #15171f;
+  /* Primary brand accent (Ocean Blue -> softened Sky-Cyan) */
+  --sl-color-accent-low: #162942;
+  --sl-color-accent: #0069b4;
+  --sl-color-accent-high: #7fd8f5;
+
+  /* Calm navy-tinted slate neutrals (softer than pure black/white) */
+  --sl-color-white: #f1f5fb;
+  --sl-color-gray-1: #e4eaf4;
+  --sl-color-gray-2: #dce3ef;
+  --sl-color-gray-3: #9aa5bc;
+  --sl-color-gray-4: #606b85;
+  --sl-color-gray-5: #2c3347;
+  --sl-color-gray-6: #1a1f2e;
+  --sl-color-black: #131620;
+
+  /* Starlight admonition tokens aligned with the four logo facets */
+  --sl-color-blue-low: #132338;
+  --sl-color-blue: #1e7ec4;
+  --sl-color-blue-high: #82c8f8;
+
+  --sl-color-purple-low: #102a2e;
+  --sl-color-purple: #1aa8a6;
+  --sl-color-purple-high: #66e3dc;
+
+  --sl-color-orange-low: #2b2214;
+  --sl-color-orange: #c98c2e;
+  --sl-color-orange-high: #f0be70;
+
+  --sl-color-red-low: #301524;
+  --sl-color-red: #b82972;
+  --sl-color-red-high: #f48bb9;
+
+  /* Subtle hero halo blending logo purple, blue, and teal */
+  --xali-hero-glow: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    rgba(104, 44, 144, 0.22),
+    rgba(0, 112, 188, 0.12) 48%,
+    transparent 76%
+  );
+  --xali-card-hover-border: #3d9ad8;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #f3e8ff;
-  --sl-color-accent: #9333ea;
-  --sl-color-accent-high: #4c1d95;
-  --sl-color-white: #17181c;
-  --sl-color-gray-1: #24272f;
-  --sl-color-gray-2: #353844;
-  --sl-color-gray-3: #545869;
-  --sl-color-gray-4: #888c9c;
-  --sl-color-gray-5: #c0c2cb;
-  --sl-color-gray-6: #eceef2;
-  --sl-color-gray-7: #f6f7f9;
-  --sl-color-black: #ffffff;
+  /* Primary brand accent (deepened Ocean Blue & Royal Indigo for >= 6.3:1 contrast) */
+  --sl-color-accent-low: #e3effa;
+  --sl-color-accent: #005fa3;
+  --sl-color-accent-high: #004b82;
+
+  /* Soft cool paper neutrals (reduces glare compared to stark white) */
+  --sl-color-white: #111624;
+  --sl-color-gray-1: #1c2233;
+  --sl-color-gray-2: #22293a;
+  --sl-color-gray-3: #525d75;
+  --sl-color-gray-4: #8490a8;
+  --sl-color-gray-5: #cfd6e4;
+  --sl-color-gray-6: #e9eef6;
+  --sl-color-gray-7: #f2f5fb;
+  --sl-color-black: #f9fafd;
+
+  /* Light-mode admonition tokens (deepened for comfortable contrast) */
+  --sl-color-blue-low: #eef6fc;
+  --sl-color-blue: #0066ad;
+  --sl-color-blue-high: #00528c;
+
+  --sl-color-purple-low: #ebf8f9;
+  --sl-color-purple: #0d7a84;
+  --sl-color-purple-high: #0a636c;
+
+  --sl-color-orange-low: #fdf5e6;
+  --sl-color-orange: #a86400;
+  --sl-color-orange-high: #7d4900;
+
+  --sl-color-red-low: #fceef5;
+  --sl-color-red: #9c0059;
+  --sl-color-red-high: #8a004f;
+
+  --xali-hero-glow: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    rgba(104, 44, 144, 0.1),
+    rgba(0, 112, 188, 0.08) 48%,
+    transparent 76%
+  );
+  --xali-card-hover-border: #005fa3;
 }
 
+/* Soft ambient glow on the landing splash page */
+[data-has-hero] .page {
+  background: var(--xali-hero-glow);
+}
+
+/* Primary CTA buttons: white text on solid logo blue */
+.sl-link-button.primary {
+  background-color: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+  color: #ffffff;
+}
+
+.sl-link-button.primary:hover {
+  background-color: #682c90;
+  border-color: #682c90;
+  color: #ffffff;
+}
+
+/* Crisp card hover feedback */
+.sl-link-card:hover {
+  border-color: var(--xali-card-hover-border);
+}
+
+/* Inline code readability */
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+/* Comfortable table spacing */
 .sl-markdown-content table {
   display: table;
   width: 100%;

@@ -1,16 +1,16 @@
 ---
 title: Home
-description: Documentation for Xalitoria's Paper, Folia, and Velocity plugins, extensions, and developer libraries.
+description: Guides, setup examples, and references for Xalitoria's Paper, Folia, and Velocity plugins, extensions, and Kotlin libraries.
 template: splash
 editUrl: false
 hero:
-  title: Xalitoria Documentation
-  tagline: Folia-safe Paper & Velocity plugins, interactive menus, and shared Kotlin libraries for modern Minecraft networks.
+  title: Xalitoria Wiki
+  tagline: Concise documentation, examples, and configuration references for Xalitoria's Paper, Folia, and Velocity plugins and libraries.
   image:
     html: '<picture><source srcset="/xalitoria-icon.png" media="(prefers-reduced-motion: reduce)" /><img src="/xalitoria-icon.gif" alt="Xalitoria logo" width="320" height="320" /></picture>'
   actions:
-    - text: Explore XaliChat
-      link: /xali-chat/
+    - text: Browse Plugins
+      link: '#server-plugins'
       icon: right-arrow
     - text: View on GitHub
       link: https://github.com/Xalitoria
@@ -25,42 +25,42 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
   <LinkCard
     title="XaliChat"
-    description="Chat formatting, private messaging, interactive item & inventory embeds, DiscordSRV, announcements, and Velocity relay."
+    description="Formatted server chat, private messages, hoverable [item]/[inv] embeds, DiscordSRV support, scheduled announcements, and cross-server Velocity chat."
     href="/xali-chat/"
   />
   <LinkCard
     title="XaliMenu"
-    description="HOCON inventory GUIs, Java 1.21.6+ dialog menus with Bedrock & legacy fallbacks, live web editor, and addon API."
+    description="Custom chest GUIs, Java 1.21.6+ dialogs with automatic Bedrock and older-client fallbacks, live web editor, and addon API."
     href="/xali-menu/"
   />
   <LinkCard
     title="XaliCrates"
-    description="Physical and virtual crates with animated openings, weighted pools, pity & milestone behaviors, and web editor."
+    description="Physical and virtual crates with animated openings, weighted rewards, pity and milestone tracking, web editor, and plugin migrators."
     href="/xali-crates/"
   />
   <LinkCard
     title="XaliFriends"
-    description="Cross-server friends, online presence, jumping, privacy toggles, XaliMenu GUIs with resource packs, and migration."
+    description="Friends lists, cross-server online status, /friend jump, privacy toggles, XaliMenu GUIs with resource packs, and FriendSystem migration."
     href="/xali-friends/"
   />
   <LinkCard
     title="XaliPlaytime"
-    description="Active playtime tracking, AFK filtering, calendar & rolling leaderboards, Plan integration, and Velocity sync."
+    description="Active playtime tracking with AFK filtering, daily/weekly/monthly leaderboards, Plan web stats, and multi-server sync."
     href="/xali-playtime/"
   />
   <LinkCard
     title="XaliRedeem"
-    description="Condition-gated vouchers, command and item rewards, overflow holding storage, XaliMenu integration, and Java API."
+    description="Redeemable vouchers with requirement checks, command and item rewards, full-inventory overflow holding, and XaliMenu GUIs."
     href="/xali-redeem/"
   />
   <LinkCard
     title="XaliRefer"
-    description="Playtime-verified player referrals, tiered milestone bonuses, domain tracking, and period leaderboards."
+    description="Playtime-verified player referrals, milestone bonus rewards, join-domain tracking, and period leaderboards."
     href="/xali-refer/"
   />
   <LinkCard
     title="XaliVote"
-    description="NuVotifier and HTTP webhook voting, cumulative milestone rewards, vote parties, and network synchronization."
+    description="NuVotifier and HTTP webhook voting, cumulative milestone rewards, automatic vote parties, and network-wide sync."
     href="/xali-vote/"
   />
 </CardGrid>
@@ -70,7 +70,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
   <LinkCard
     title="XaliMenu Extensions"
-    description="Official drop-in extensions for XaliMenu including EssentialsX homes, warps, and interactive kit management."
+    description="Drop-in extensions for XaliMenu, including EssentialsX homes, warps, and interactive kit previews and editing."
     href="/xali-menu-ext/"
   />
 </CardGrid>
@@ -80,12 +80,12 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
   <LinkCard
     title="XaliUtil"
-    description="Shared Kotlin/Java libraries for Adventure messages, color resolvers, YAML config, Exposed databases, Redis, signed links, and Folia schedulers."
+    description="Shared Kotlin and Java libraries for Adventure messages, color codes, YAML configs, databases, Redis sync, signed proxy messages, and Folia schedulers."
     href="/xali-util/"
   />
   <LinkCard
     title="xali-gradle"
-    description="Gradle conventions plugin, Paper/Folia/Velocity descriptor and runtime library loader DSL, dev servers, and version catalog."
+    description="Gradle plugins for Paper, Folia, and Velocity descriptors, automatic runtime library loaders, local dev servers, and a shared version catalog."
     href="/xali-gradle/"
   />
 </CardGrid>

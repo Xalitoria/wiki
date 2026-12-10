@@ -158,15 +158,26 @@ function rewriteInlineLinks(line, project, validPageBases) {
         if (label.startsWith('!')) return full;
         if (target.startsWith('#') || target.startsWith('mailto:')) return full;
 
-        // Rewrite cross-repo GitHub wiki URLs into Starlight internal links.
+        // Rewrite cross-repo GitHub wiki or wiki.xalitoria.com URLs into Starlight internal links.
         const ghWiki = target.match(
-          new RegExp(`^https://github\\.com/${ORG}/(xali-[a-z0-9-]+)/wiki/([^#]+)?(#.+)?$`, 'i')
+          new RegExp(`^https://github\\.com/${ORG}/(xali-[a-z0-9-]+)/wiki(?:/([^#]+))?(#.+)?$`, 'i')
         );
         if (ghWiki) {
           const otherSlug = ghWiki[1].toLowerCase();
           const page = (ghWiki[2] || '').replace(/\.md$/i, '');
           const anchor = ghWiki[3] || '';
           const sub = page && page !== 'Home' ? `${page.toLowerCase()}/` : '';
+          return `${label}(/${otherSlug}/${sub}${anchor}${titlePart})`;
+        }
+
+        const selfWiki = target.match(
+          /^https:\/\/wiki\.xalitoria\.com\/(xali-[a-z0-9-]+)(?:\/([^#]*))?(#.+)?$/i
+        );
+        if (selfWiki) {
+          const otherSlug = selfWiki[1].toLowerCase();
+          const rawSub = (selfWiki[2] || '').replace(/\/+$/, '').replace(/\.md$/i, '');
+          const anchor = selfWiki[3] || '';
+          const sub = rawSub && rawSub !== 'Home' ? `${rawSub.toLowerCase()}/` : '';
           return `${label}(/${otherSlug}/${sub}${anchor}${titlePart})`;
         }
 
