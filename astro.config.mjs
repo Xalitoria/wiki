@@ -45,22 +45,28 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/Xalitoria' },
       ],
-      customCss: ['./src/styles/custom.css'],
+      customCss: [
+        '@fontsource-variable/jetbrains-mono',
+        '@fontsource-variable/jetbrains-mono/wght-italic.css',
+        './src/styles/custom.css',
+      ],
       expressiveCode: {
         themes: ['catppuccin-mocha', 'gruvbox-light-soft'],
         styleOverrides: {
+          codeFontFamily:
+            "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           borderColor: 'var(--sl-color-gray-5)',
           codeBackground: ({ theme }) =>
-            theme.type === 'light' ? '#beb9d0' : '#251d2e',
+            theme.type === 'light' ? '#b5b8cc' : '#251d2e',
           frames: {
             editorTabBarBackground: ({ theme }) =>
-              theme.type === 'light' ? '#b4aeca' : '#2d2338',
+              theme.type === 'light' ? '#aaadc4' : '#2d2338',
             editorActiveTabBackground: ({ theme }) =>
-              theme.type === 'light' ? '#beb9d0' : '#251d2e',
+              theme.type === 'light' ? '#b5b8cc' : '#251d2e',
             terminalTitlebarBackground: ({ theme }) =>
-              theme.type === 'light' ? '#b4aeca' : '#2d2338',
+              theme.type === 'light' ? '#aaadc4' : '#2d2338',
             terminalBackground: ({ theme }) =>
-              theme.type === 'light' ? '#beb9d0' : '#251d2e',
+              theme.type === 'light' ? '#b5b8cc' : '#251d2e',
           },
         },
         shiki: {

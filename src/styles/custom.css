@@ -9,6 +9,13 @@
  */
 
 :root {
+  /* Crisp self-hosted JetBrains Mono typography across prose and code */
+  --sl-font: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sl-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sl-text-body: 0.9375rem;
+  --sl-line-height: 1.7;
+  --sl-content-width: 48rem;
+
   /* Primary brand accent (soft pastel lavender / wisteria) */
   --sl-color-accent-low: #302242;
   --sl-color-accent: #9b77c7;
@@ -61,59 +68,69 @@
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
   /* Primary brand accent (cool dusty iris / slate-violet) */
-  --sl-color-accent-low: #bab2d6;
-  --sl-color-accent: #3c257a;
-  --sl-color-accent-high: #2e1b63;
+  --sl-color-accent-low: #b5b5d6;
+  --sl-color-accent: #342278;
+  --sl-color-accent-high: #26185e;
 
-  /* Dimmed cool blue-gray-purple (slate-periwinkle, ~0.59 luminance) */
-  --sl-color-white: #131121;
-  --sl-color-gray-1: #191529;
-  --sl-color-gray-2: #1d192e;
-  --sl-color-gray-3: #383152;
-  --sl-color-gray-4: #686285;
-  --sl-color-gray-5: #aaa5bf;
-  --sl-color-gray-6: #bdbac9;
-  --sl-color-gray-7: #c1becf;
-  --sl-color-black: #c9c7d4;
+  /* Dimmed cool blue-gray-purple (slate-periwinkle, ~0.56 luminance) */
+  --sl-color-white: #0f0e1c;
+  --sl-color-gray-1: #151326;
+  --sl-color-gray-2: #18162b;
+  --sl-color-gray-3: #302d4d;
+  --sl-color-gray-4: #5f5e7d;
+  --sl-color-gray-5: #a0a3bd;
+  --sl-color-gray-6: #b3b6ca;
+  --sl-color-gray-7: #b8bad0;
+  --sl-color-black: #c2c4d4;
 
-  --sl-color-text-invert: #f2f1fa;
-  --sl-color-bg-nav: #bdbac9;
-  --sl-color-bg-sidebar: #c1becf;
-  --sl-color-bg-inline-code: #bab7ca;
-  --sl-color-hairline-light: #b0acc2;
-  --sl-color-hairline-shade: #a4a0b8;
-  --sl-color-backdrop-overlay: hsla(252, 18%, 20%, 0.55);
+  --sl-color-text-invert: #f2f3fa;
+  --sl-color-bg-nav: #b3b6ca;
+  --sl-color-bg-sidebar: #b8bad0;
+  --sl-color-bg-inline-code: #b2b5ca;
+  --sl-color-hairline-light: #a6a9c2;
+  --sl-color-hairline-shade: #999cb8;
+  --sl-color-backdrop-overlay: hsla(234, 18%, 18%, 0.55);
 
   /* Light-mode admonition tokens (cool muted slate-pastel fills) */
-  --sl-color-blue-low: #bbb8d9;
-  --sl-color-blue: #4e44a7;
-  --sl-color-blue-high: #2e266d;
+  --sl-color-blue-low: #b4b5d8;
+  --sl-color-blue: #4640a3;
+  --sl-color-blue-high: #262066;
 
-  --sl-color-purple-low: #c7b9d8;
-  --sl-color-purple: #7043a3;
-  --sl-color-purple-high: #45256a;
+  --sl-color-purple-low: #c1b5d6;
+  --sl-color-purple: #683e9e;
+  --sl-color-purple-high: #3f2066;
 
-  --sl-color-orange-low: #d7c8b1;
-  --sl-color-orange: #9b7131;
-  --sl-color-orange-high: #593d12;
+  --sl-color-orange-low: #d2c4ae;
+  --sl-color-orange: #946b2c;
+  --sl-color-orange-high: #543910;
 
-  --sl-color-red-low: #d6bac1;
-  --sl-color-red: #a34359;
-  --sl-color-red-high: #6a2535;
+  --sl-color-red-low: #d1b6be;
+  --sl-color-red: #9c3f55;
+  --sl-color-red-high: #632131;
 
-  /* Vibrant purple center darkening smoothly to cool slate-gray outer edges */
+  /* Vibrant cool-purple center darkening smoothly to bluer slate-gray outer edges */
   --xali-hero-glow: radial-gradient(
     ellipse 90% 82% at 50% 28%,
-    #d0baf2 0%,
-    #bfb6d4 42%,
-    #adaeb8 84%,
-    #adaeb8 100%
+    #c8b5f0 0%,
+    #afb0d0 42%,
+    #969fb5 84%,
+    #969fb5 100%
   );
-  --xali-card-bg: #c4c1d4;
-  --xali-card-hover-border: #543d96;
-  --xali-btn-bg: #543d96;
-  --xali-btn-hover-bg: #412c7e;
-  --xali-btn-text: #f2f1fa;
+  --xali-card-bg: #babcd1;
+  --xali-card-hover-border: #46358f;
+  --xali-btn-bg: #46358f;
+  --xali-btn-hover-bg: #352675;
+  --xali-btn-text: #f2f3fa;
+}
+
+/* Keep prose clean without code ligatures while preserving them in code blocks */
+body {
+  font-variant-ligatures: none;
+}
+
+pre,
+code {
+  font-variant-ligatures: contextual;
 }
 
 /* Full-screen radial backdrop on the landing splash page */
