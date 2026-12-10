@@ -62,14 +62,14 @@
 [data-theme='light'] ::backdrop {
   /* Primary brand accent (cool dusty iris / slate-violet) */
   --sl-color-accent-low: #bab2d6;
-  --sl-color-accent: #432c85;
-  --sl-color-accent-high: #331f6b;
+  --sl-color-accent: #3c257a;
+  --sl-color-accent-high: #2e1b63;
 
   /* Dimmed cool blue-gray-purple (slate-periwinkle, ~0.59 luminance) */
   --sl-color-white: #131121;
-  --sl-color-gray-1: #1a172b;
-  --sl-color-gray-2: #201c33;
-  --sl-color-gray-3: #3d3559;
+  --sl-color-gray-1: #191529;
+  --sl-color-gray-2: #1d192e;
+  --sl-color-gray-3: #383152;
   --sl-color-gray-4: #686285;
   --sl-color-gray-5: #aaa5bf;
   --sl-color-gray-6: #bdbac9;
@@ -101,13 +101,13 @@
   --sl-color-red: #a34359;
   --sl-color-red-high: #6a2535;
 
-  /* Vibrant purple center fading smoothly to cool slate-gray outer edges */
+  /* Vibrant purple center darkening smoothly to cool slate-gray outer edges */
   --xali-hero-glow: radial-gradient(
     ellipse 90% 82% at 50% 28%,
-    #c3a9e8 0%,
-    #c6badc 42%,
-    #c5c5ce 84%,
-    #c5c5ce 100%
+    #d0baf2 0%,
+    #bfb6d4 42%,
+    #adaeb8 84%,
+    #adaeb8 100%
   );
   --xali-card-bg: #c4c1d4;
   --xali-card-hover-border: #543d96;
