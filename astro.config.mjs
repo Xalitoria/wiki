@@ -10,6 +10,8 @@ function buildSidebar() {
       items: [{ autogenerate: { directory: p.slug } }],
     }));
 
+  const extAttrs = { target: '_blank', rel: 'noopener noreferrer' };
+
   return [
     { label: 'Welcome', slug: '' },
     {
@@ -23,6 +25,17 @@ function buildSidebar() {
     {
       label: 'Libraries & Build Tools',
       items: byCategory('libraries'),
+    },
+    {
+      label: 'Web Editors & Resources',
+      items: [
+        { label: 'XaliMenu Web Editor', link: 'https://menu.xali.to', attrs: extAttrs },
+        { label: 'XaliCrates Web Editor', link: 'https://crate.xali.to', attrs: extAttrs },
+        { label: 'Maven Repository', link: 'https://maven.xali.host/releases', attrs: extAttrs },
+        { label: 'GitHub Organization', link: 'https://github.com/Xalitoria', attrs: extAttrs },
+        { label: 'PaperMC Docs', link: 'https://docs.papermc.io/', attrs: extAttrs },
+        { label: 'MiniMessage Docs', link: 'https://docs.advntr.dev/minimessage/format.html', attrs: extAttrs },
+      ],
     },
   ];
 }

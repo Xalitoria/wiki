@@ -7,6 +7,9 @@ export const PROJECTS = [
     localDir: 'chat',
     name: 'XaliChat',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'Folia-safe chat, private messages, interactive item/inventory embeds, DiscordSRV, announcements, and Velocity network relay.',
     pages: [
       'Home',
@@ -26,6 +29,10 @@ export const PROJECTS = [
     localDir: 'menu',
     name: 'XaliMenu',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    editor: { label: 'XaliMenu Web Editor', url: 'https://menu.xali.to' },
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'HOCON inventory GUIs, Java 1.21.6+ dialog menus with Bedrock & legacy fallbacks, catalogs, web editor, and addon API.',
     pages: [
       'Home',
@@ -46,6 +53,10 @@ export const PROJECTS = [
     localDir: 'crates',
     name: 'XaliCrates',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    editor: { label: 'XaliCrates Web Editor', url: 'https://crate.xali.to' },
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'Physical and virtual crates with animated openings, weighted pools, pity/milestone behaviors, web editor, and plugin migrators.',
     pages: [
       'Home',
@@ -67,6 +78,9 @@ export const PROJECTS = [
     localDir: 'friends',
     name: 'XaliFriends',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'Cross-server friends, presence, jumping, privacy toggles, XaliMenu GUIs with resource packs, and FriendSystem migration.',
     pages: [
       'Home',
@@ -86,6 +100,9 @@ export const PROJECTS = [
     localDir: 'playtime',
     name: 'XaliPlaytime',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'Active playtime tracking, AFK filtering, calendar & rolling leaderboards, Plan integration, and Velocity network sync.',
     pages: [
       'Home',
@@ -105,6 +122,9 @@ export const PROJECTS = [
     localDir: 'redeem',
     name: 'XaliRedeem',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'Condition-gated vouchers, command/item rewards, overflow holding storage, XaliMenu integration, and Java API.',
     pages: [
       'Home',
@@ -124,6 +144,9 @@ export const PROJECTS = [
     localDir: 'refer',
     name: 'XaliRefer',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: true,
+    license: 'GPL-3.0 / LGPL-3.0 (API)',
     summary: 'Playtime-verified player referrals, tiered milestone bonuses, domain tracking, period leaderboards, and Velocity sync.',
     pages: [
       'Home',
@@ -143,6 +166,9 @@ export const PROJECTS = [
     localDir: 'vote',
     name: 'XaliVote',
     category: 'plugins',
+    hasReleases: true,
+    hasMaven: false,
+    license: 'GPL-3.0',
     summary: 'NuVotifier & HTTP webhook voting, cumulative milestone rewards, vote parties, period leaderboards, and Velocity sync.',
     pages: [
       'Home',
@@ -161,6 +187,9 @@ export const PROJECTS = [
     localDir: 'menu-ext',
     name: 'XaliMenu Extensions',
     category: 'extensions',
+    hasReleases: true,
+    hasMaven: false,
+    license: 'GPL-3.0',
     summary: 'Official drop-in extensions for XaliMenu (EssentialsX homes, warps, and interactive kit management).',
     pages: [
       'Home',
@@ -176,6 +205,9 @@ export const PROJECTS = [
     localDir: 'util',
     name: 'XaliUtil',
     category: 'libraries',
+    hasReleases: false,
+    hasMaven: true,
+    license: 'LGPL-3.0',
     summary: 'Shared Kotlin/Java libraries for Adventure messages, color parsing, YAML config, Exposed databases, Redis, signed links, and Folia scheduling.',
     pages: [
       'Home',
@@ -193,6 +225,9 @@ export const PROJECTS = [
     localDir: 'xali-gradle',
     name: 'xali-gradle',
     category: 'libraries',
+    hasReleases: false,
+    hasMaven: true,
+    license: 'LGPL-3.0',
     summary: 'Shared Gradle conventions plugin, Paper/Folia/Velocity descriptor & runtime loader DSL, dev servers, and version catalog.',
     pages: [
       'Home',

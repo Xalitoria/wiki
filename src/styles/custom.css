@@ -211,7 +211,24 @@ code {
   }
 }
 
-/* Crisp, scannable reference tables */
+/* Crisp, scannable reference tables with non-wrapping identifier columns */
+.sl-markdown-content .xali-table-wrap:not(:where(.not-content *)) {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.45rem;
+  margin-block: 1rem;
+}
+
+.sl-markdown-content .xali-table-wrap > table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
 .sl-markdown-content table:not(:where(.not-content *)) {
   display: table;
   width: 100%;
@@ -226,13 +243,14 @@ code {
 .sl-markdown-content thead th:not(:where(.not-content *)) {
   background-color: var(--sl-color-gray-6);
   border-bottom: 1px solid var(--sl-color-gray-5);
-  padding: 0.55rem 0.8rem;
+  padding: 0.55rem 0.85rem;
   font-weight: 650;
   vertical-align: bottom;
+  white-space: nowrap;
 }
 
 .sl-markdown-content tbody td:not(:where(.not-content *)) {
-  padding: 0.5rem 0.8rem;
+  padding: 0.5rem 0.85rem;
   border-bottom: 1px solid var(--sl-color-hairline-light);
   vertical-align: top;
 }
@@ -249,14 +267,85 @@ code {
   background-color: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent);
 }
 
+/* Keep permission nodes, commands, config keys, and inline code tokens intact */
 .sl-markdown-content td code,
 .sl-markdown-content th code {
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.sl-markdown-content tbody td:first-child code:not(:where(.not-content *)) {
+  white-space: nowrap;
+}
+
+/* Per-project quick-links bar at the top of each Overview page */
+.xali-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.xali-project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.68rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--sl-color-gray-1);
+  background-color: var(--xali-card-bg);
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.4rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.xali-project-links a:hover {
+  border-color: var(--xali-card-hover-border);
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+}
+
+.xali-project-links a.xali-link-primary {
+  background-color: var(--sl-color-accent-low);
+  border-color: color-mix(in srgb, var(--sl-color-accent) 65%, transparent);
+  color: var(--sl-color-accent-high);
+}
+
+.xali-project-links a.xali-link-primary:hover {
+  background-color: var(--xali-btn-bg);
+  border-color: var(--xali-btn-bg);
+  color: var(--xali-btn-text);
+}
+
+/* Polish Starlight tabs to fit the Xalitoria theme cleanly */
+starlight-tabs {
+  margin-block: 1.1rem;
+}
+
+starlight-tabs .tablist-wrapper {
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+starlight-tabs [role='tab'] {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+starlight-tabs [role='tabpanel'] {
+  margin-top: 0.85rem;
 }
 
 @media (max-width: 50rem) {
   .sl-markdown-content table:not(:where(.not-content *)) {
     display: block;
     overflow-x: auto;
+  }
+
+  .sl-markdown-content .xali-table-wrap > table:not(:where(.not-content *)) {
+    display: table;
+    overflow: visible;
   }
 }
