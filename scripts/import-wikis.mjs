@@ -8,6 +8,8 @@ import { ORG, PROJECTS, pageToSlug } from './projects.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DOCS_DIR = path.join(ROOT, 'src', 'content', 'docs');
+const KNOWN_SLUGS = new Set(PROJECTS.map((p) => p.slug));
+const KNOWN_PAGES = new Map(PROJECTS.map((p) => [p.slug, new Set(p.pages.map((pg) => pg.toLowerCase()))]));
 
 const args = new Set(process.argv.slice(2));
 const mode = args.has('--local') ? 'local' : 'remote';
@@ -27,15 +29,22 @@ const FORBIDDEN = [
 ];
 
 function stripMarkdown(text) {
-  return text
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/__([^_]+)__/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/_([^_]+)_/g, '$1')
-    .replace(/<[^>]+>/g, '')
+  return splitInlineCode(text)
+    .map(({ code, text: part }) => {
+      if (code) {
+        const ticks = part.match(/^`+/)[0].length;
+        return part.slice(ticks, part.length - ticks);
+      }
+      return part
+        .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/__([^_]+)__/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/_([^_]+)_/g, '$1')
+        .replace(/<[^>]+>/g, '');
+    })
+    .join('')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -64,6 +73,7 @@ function extractDescription(body, fallback) {
   const lines = body.split('\n');
   const para = [];
   let inCode = false;
+  let inAdmonition = false;
 
   for (const line of lines) {
     const trimmed = line.trim();
@@ -72,6 +82,12 @@ function extractDescription(body, fallback) {
       continue;
     }
     if (inCode) continue;
+    if (trimmed.startsWith(':::')) {
+      inAdmonition = trimmed !== ':::';
+      if (para.length > 0) break;
+      continue;
+    }
+    if (inAdmonition) continue;
     if (trimmed === '') {
       if (para.length > 0) break;
       continue;
@@ -80,11 +96,11 @@ function extractDescription(body, fallback) {
       trimmed.startsWith('#') ||
       trimmed.startsWith('>') ||
       trimmed.startsWith('|') ||
-      trimmed.startsWith('-') ||
-      trimmed.startsWith('*') ||
-      trimmed.startsWith(':::') ||
+      /^[-*+]\s/.test(trimmed) ||
+      /^-{3,}$/.test(trimmed) ||
       trimmed.startsWith('<') ||
-      /^\d+\.\s/.test(trimmed)
+      /^\d+\.\s/.test(trimmed) ||
+      (para.length === 0 && /^\*\*[^*]+\*\*\s*:?\s*$/.test(trimmed) && stripMarkdown(trimmed).endsWith(':'))
     ) {
       if (para.length > 0) break;
       continue;
@@ -115,20 +131,41 @@ function parseFileLabel(line) {
   return null;
 }
 
+function maybeConvertConsoleFence(lines, startIdx, marker, info) {
+  const lang = (info.split(/\s+/)[0] || '').toLowerCase();
+  if (lang !== 'console') return { info, strip: false };
+  let k = startIdx + 1;
+  while (k < lines.length) {
+    const cl = lines[k].match(/^(\s*)(`{3,}|~{3,})(.*)$/);
+    if (cl && cl[2][0] === marker[0] && cl[2].length >= marker.length && cl[3].trim() === '') break;
+    if (/^\s*(?:user|root)\s+[$#]\s+/.test(lines[k])) {
+      return { info: `bash${info.slice('console'.length)}`, strip: true };
+    }
+    k++;
+  }
+  return { info, strip: false };
+}
+
 function convertAlertsAndLinks(markdown, project, validPageBases) {
   const lines = markdown.split('\n');
   const out = [];
   let i = 0;
   let fence = null;
+  let stripConsolePrompt = false;
 
   while (i < lines.length) {
     const line = lines[i];
     const fenceMatch = line.match(/^(\s*)(`{3,}|~{3,})(.*)$/);
 
     if (fence) {
-      out.push(line);
       if (fenceMatch && fenceMatch[2][0] === fence[0] && fenceMatch[2].length >= fence.length && fenceMatch[3].trim() === '') {
+        out.push(line);
         fence = null;
+        stripConsolePrompt = false;
+      } else if (stripConsolePrompt) {
+        out.push(line.replace(/^(\s*)(?:user|root)\s+[$#]\s+/, '$1'));
+      } else {
+        out.push(line);
       }
       i++;
       continue;
@@ -145,14 +182,16 @@ function convertAlertsAndLinks(markdown, project, validPageBases) {
         const nextFence = lines[nextIdx].match(/^(\s*)(`{3,}|~{3,})(.*)$/);
         if (nextFence && nextFence[1].length === fileLabel.indent.length) {
           const rawInfo = nextFence[3].trim();
-          const hasTitle = /\btitle=/.test(rawInfo);
-          const safeTitle = fileLabel.label.replace(/`/g, '').replace(/"/g, '\\"');
+          const conv = maybeConvertConsoleFence(lines, nextIdx, nextFence[2], rawInfo);
+          const hasTitle = /\btitle=/.test(conv.info);
+          const safeTitle = fileLabel.label.replace(/`/g, '').replace(/\*\*/g, '').replace(/"/g, '\\"');
           const newInfo = hasTitle
-            ? rawInfo
-            : rawInfo
-              ? `${rawInfo} title="${safeTitle}"`
+            ? conv.info
+            : conv.info
+              ? `${conv.info} title="${safeTitle}"`
               : `text title="${safeTitle}"`;
           fence = nextFence[2];
+          stripConsolePrompt = conv.strip;
           out.push(`${nextFence[1]}${nextFence[2]}${newInfo}`);
           i = nextIdx + 1;
           continue;
@@ -162,25 +201,29 @@ function convertAlertsAndLinks(markdown, project, validPageBases) {
 
     if (fenceMatch) {
       fence = fenceMatch[2];
-      out.push(line);
+      const conv = maybeConvertConsoleFence(lines, i, fenceMatch[2], fenceMatch[3].trim());
+      stripConsolePrompt = conv.strip;
+      out.push(conv.strip ? `${fenceMatch[1]}${fenceMatch[2]}${conv.info}` : line);
       i++;
       continue;
     }
 
-    const alertMatch = line.match(/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i);
+    const alertMatch = line.match(/^(\s*)>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i);
     if (alertMatch) {
-      const kind = ALERT_MAP[alertMatch[1].toUpperCase()];
+      const indent = alertMatch[1];
+      const kind = ALERT_MAP[alertMatch[2].toUpperCase()];
       const alertLines = [];
+      const contRe = new RegExp(`^${indent.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}>\\s?`);
       i++;
-      while (i < lines.length && /^>/.test(lines[i])) {
-        alertLines.push(lines[i].replace(/^>\s?/, ''));
+      while (i < lines.length && contRe.test(lines[i])) {
+        alertLines.push(lines[i].replace(contRe, ''));
         i++;
       }
-      out.push(`:::${kind}`);
+      out.push(`${indent}:::${kind}`);
       for (const al of alertLines) {
-        out.push(rewriteInlineLinks(al, project, validPageBases));
+        out.push(al ? `${indent}${rewriteInlineLinks(al, project, validPageBases)}` : '');
       }
-      out.push(':::');
+      out.push(`${indent}:::`);
       continue;
     }
 
@@ -192,11 +235,10 @@ function convertAlertsAndLinks(markdown, project, validPageBases) {
 }
 
 function rewriteInlineLinks(line, project, validPageBases) {
-  // Split around inline code spans so we never touch code.
-  const parts = line.split(/(`+[^`]*`+)/g);
-  return parts
-    .map((part, idx) => {
-      if (idx % 2 === 1) return part;
+  // Split around inline code spans (supporting multi-backtick spans) so we never touch code.
+  return splitInlineCode(line)
+    .map(({ code, text: part }) => {
+      if (code) return part;
       return part.replace(/(!?\[[^\]]*\])\(([^)\s]+)(\s+"[^"]*")?\)/g, (full, label, target, titlePart = '') => {
         if (label.startsWith('!')) return full;
         if (target.startsWith('#') || target.startsWith('mailto:')) return full;
@@ -205,22 +247,28 @@ function rewriteInlineLinks(line, project, validPageBases) {
         const ghWiki = target.match(
           new RegExp(`^https://github\\.com/${ORG}/(xali-[a-z0-9-]+)/wiki(?:/([^#]+))?(#.+)?$`, 'i')
         );
-        if (ghWiki) {
+        if (ghWiki && KNOWN_SLUGS.has(ghWiki[1].toLowerCase())) {
           const otherSlug = ghWiki[1].toLowerCase();
-          const page = (ghWiki[2] || '').replace(/\.md$/i, '');
+          const page = (ghWiki[2] || '').replace(/\/+$/, '').replace(/\.md$/i, '');
+          if (page && page.toLowerCase() !== 'home' && !KNOWN_PAGES.get(otherSlug)?.has(page.toLowerCase())) {
+            throw new Error(`Broken cross-wiki link in ${project.slug}: "${target}"`);
+          }
           const anchor = ghWiki[3] || '';
-          const sub = page && page !== 'Home' ? `${page.toLowerCase()}/` : '';
+          const sub = page && page.toLowerCase() !== 'home' ? `${page.toLowerCase()}/` : '';
           return `${label}(/${otherSlug}/${sub}${anchor}${titlePart})`;
         }
 
         const selfWiki = target.match(
           /^https:\/\/wiki\.xalitoria\.com\/(xali-[a-z0-9-]+)(?:\/([^#]*))?(#.+)?$/i
         );
-        if (selfWiki) {
+        if (selfWiki && KNOWN_SLUGS.has(selfWiki[1].toLowerCase())) {
           const otherSlug = selfWiki[1].toLowerCase();
           const rawSub = (selfWiki[2] || '').replace(/\/+$/, '').replace(/\.md$/i, '');
+          if (rawSub && rawSub.toLowerCase() !== 'home' && !KNOWN_PAGES.get(otherSlug)?.has(rawSub.toLowerCase())) {
+            throw new Error(`Broken cross-wiki link in ${project.slug}: "${target}"`);
+          }
           const anchor = selfWiki[3] || '';
-          const sub = rawSub && rawSub !== 'Home' ? `${rawSub.toLowerCase()}/` : '';
+          const sub = rawSub && rawSub.toLowerCase() !== 'home' ? `${rawSub.toLowerCase()}/` : '';
           return `${label}(/${otherSlug}/${sub}${anchor}${titlePart})`;
         }
 
@@ -248,12 +296,14 @@ function classifyTabLabel(rawLabel) {
   const clean = stripMarkdown(rawLabel).replace(/:\s*$/, '').trim();
 
   // Language examples
-  if (/^kotlin(?:\s+example)?$/i.test(clean)) return { group: 'lang', label: 'Kotlin' };
-  if (/^java(?:\s+example)?$/i.test(clean)) return { group: 'lang', label: 'Java' };
+  const ktMatch = clean.match(/^kotlin(?:\s+example)?(?:\s*\(([^)]+)\))?$/i);
+  if (ktMatch) return { group: 'lang', label: 'Kotlin', note: ktMatch[1] || null };
+  const javaMatch = clean.match(/^java(?:\s+example)?(?:\s*\(([^)]+)\))?$/i);
+  if (javaMatch) return { group: 'lang', label: 'Java', note: javaMatch[1] || null };
 
   // Build tools
-  if (/^gradle\s*\(kotlin\s+dsl\)$/i.test(clean)) return { group: 'build-tool', label: 'Gradle (Kotlin DSL)' };
-  if (/^gradle\s*\(groovy\s+dsl\)$/i.test(clean)) return { group: 'build-tool', label: 'Gradle (Groovy DSL)' };
+  if (/^gradle\s*\(kotlin(?:\s+dsl)?\)$/i.test(clean)) return { group: 'build-tool', label: 'Gradle (Kotlin DSL)' };
+  if (/^gradle\s*\(groovy(?:\s+dsl)?\)$/i.test(clean)) return { group: 'build-tool', label: 'Gradle (Groovy DSL)' };
   if (/^gradle$/i.test(clean)) return { group: 'build-tool', label: 'Gradle' };
   if (/^maven$/i.test(clean)) return { group: 'build-tool', label: 'Maven' };
 
@@ -533,8 +583,8 @@ function wrapMarkdownTables(markdown) {
   let i = 0;
   let fence = null;
 
-  const isTableSep = (line) => /^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/.test(line);
-  const isTableRow = (line) => /^\s*\|/.test(line);
+  const isTableSep = (line) => /^\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/.test(line);
+  const isTableRow = (line) => /^\|/.test(line);
 
   while (i < lines.length) {
     const line = lines[i];
@@ -573,6 +623,33 @@ function wrapMarkdownTables(markdown) {
 }
 
 const SAFE_MDX_TAGS = /^<\/?(?:Tabs|TabItem|div|a|span|br|hr|sup|sub|kbd|details|summary)(?=[\s/>])/;
+const SAFE_BLOCK_LINE = /^<\/?(?:Tabs|TabItem|div)(?:\s[^<>]*)?\/?>$/;
+
+function splitInlineCode(line) {
+  const out = [];
+  let i = 0;
+  let textStart = 0;
+  while (i < line.length) {
+    if (line[i] === '`') {
+      let ticks = 1;
+      while (i + ticks < line.length && line[i + ticks] === '`') ticks++;
+      const delim = '`'.repeat(ticks);
+      const close = line.indexOf(delim, i + ticks);
+      if (close !== -1) {
+        if (i > textStart) out.push({ code: false, text: line.slice(textStart, i) });
+        out.push({ code: true, text: line.slice(i, close + ticks) });
+        i = close + ticks;
+        textStart = i;
+        continue;
+      }
+      i += ticks;
+      continue;
+    }
+    i++;
+  }
+  if (textStart < line.length) out.push({ code: false, text: line.slice(textStart) });
+  return out;
+}
 
 function escapeMdxProse(markdown) {
   const lines = markdown.split('\n');
@@ -593,26 +670,26 @@ function escapeMdxProse(markdown) {
       out.push(line);
       continue;
     }
-    if (SAFE_MDX_TAGS.test(line.trim())) {
+    if (SAFE_BLOCK_LINE.test(line.trim())) {
       out.push(line);
       continue;
     }
 
-    // Split around inline code spans so code stays untouched.
-    const parts = line.split(/(`+[^`]*`+)/g);
+    // Split around inline code spans (supporting multi-backtick spans) so code stays untouched.
+    const parts = splitInlineCode(line);
     const escaped = parts
-      .map((part, idx) => {
-        if (idx % 2 === 1) return part;
+      .map(({ code, text: part }) => {
+        if (code) return part;
         // Convert angle-bracket URLs like <https://menu.xali.to> into standard Markdown links.
         let text = part.replace(/<(https?:\/\/[^>\s]+)>/g, '[$1]($1)');
         // Escape bare curly braces so MDX does not evaluate them as JS expressions.
         text = text.replace(/\{/g, '\\{').replace(/\}/g, '\\}');
-        // Escape angle brackets that are not our safe inline HTML/JSX tags.
-        text = text.replace(/<(\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?)>/g, (full) =>
+        // Escape angle brackets that are not our safe inline HTML/JSX tags (including MiniMessage `<tag:arg>` and `<a_b>`).
+        text = text.replace(/<(\/?[A-Za-z][A-Za-z0-9:_.-]*(?:\s[^<>]*)?\/?)>/g, (full) =>
           SAFE_MDX_TAGS.test(full) ? full : `&lt;${full.slice(1, -1)}&gt;`
         );
-        // Escape remaining stray `<` before digits/spaces/symbols (e.g. "< 1.21.6").
-        text = text.replace(/<(?![/?A-Za-z])/g, '&lt;');
+        // Escape any remaining unclosed or non-tag `<`.
+        text = text.replace(/<(?!\/?(?:Tabs|TabItem|div|a|span|br|hr|sup|sub|kbd|details|summary)(?=[\s/>]))/g, '&lt;');
         return text;
       })
       .join('');
@@ -620,6 +697,14 @@ function escapeMdxProse(markdown) {
   }
 
   return out.join('\n');
+}
+
+function buildPreReleaseBanner(project) {
+  return [
+    ':::caution[0.x.x — Early Development]',
+    `**${project.name}** is still on a \`0.x.x\` version. Configs, commands, APIs, and saved data can change or break between updates — always back up your server and check the changelog before updating.`,
+    ':::',
+  ].join('\n');
 }
 
 function buildProjectLinksBar(project) {
@@ -715,7 +800,11 @@ function importProject(project, tmpRoot) {
     finalBody = wrapMarkdownTables(finalBody);
 
     if (base === 'Home') {
-      finalBody = `${buildProjectLinksBar(project)}\n\n${finalBody}`;
+      const preReleaseBanner = project.stable === false ? buildPreReleaseBanner(project) : null;
+      const header = preReleaseBanner
+        ? `${buildProjectLinksBar(project)}\n\n${preReleaseBanner}`
+        : buildProjectLinksBar(project);
+      finalBody = `${header}\n\n${finalBody}`;
     }
 
     const useMdx = pageTabCount > 0;

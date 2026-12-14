@@ -2,6 +2,12 @@
 
 Documentation site for Xalitoria's public Paper, Folia, and Velocity plugins, extensions, and Kotlin libraries, built with [Astro Starlight](https://starlight.astro.build/) and hosted on GitHub Pages at **https://wiki.xalitoria.com**.
 
+> [!NOTE]
+> **AI assistance:** We use AI to help write code, tests, and docs across Xalitoria projects. A human carefully reviews and tests everything before it is released.
+
+> [!WARNING]
+> **0.x.x versions can break things:** Any plugin or library on a `0.x.x` version is still in active development. Configs, commands, APIs, and saved data can change or break between updates, so always back up your server and check the changelog before updating. Once a project reaches `1.0.0` (like XaliChat), updates stay backward compatible.
+
 ## How it works
 
 Documentation lives alongside the source code inside each public repository's `wiki/` directory. At build time, `scripts/import-wikis.mjs` pulls every project's `wiki/*.md` pages, adds Starlight frontmatter (including direct **Edit page** links back to the source repository), rewrites intra-wiki links, converts GitHub Alerts into Starlight admonitions, and builds a single searchable static site.
@@ -14,9 +20,9 @@ Documentation lives alongside the source code inside each public repository's `w
 
 ## Local development
 
-```console
-user $ npm install
-user $ npm run dev
+```bash
+npm install
+npm run dev
 ```
 
 `npm run dev` fetches the latest `wiki/` files from each public GitHub repository before starting the Astro dev server. If you have sibling repository checkouts locally next to this directory, run `npm run dev:local` (or `npm run build:local`) to import directly from disk instead.

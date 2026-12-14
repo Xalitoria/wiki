@@ -5,7 +5,7 @@ template: splash
 editUrl: false
 hero:
   title: Xalitoria Wiki
-  tagline: Concise documentation, examples, and configuration references for Xalitoria's Paper, Folia, and Velocity plugins and libraries.
+  tagline: Simple guides, copy-paste examples, and config references for Xalitoria's Paper, Folia, and Velocity plugins and libraries.
   image:
     html: '<picture><source srcset="/xalitoria-icon.png" media="(prefers-reduced-motion: reduce)" /><img src="/xalitoria-icon.gif" alt="Xalitoria logo" width="320" height="320" /></picture>'
   actions:
@@ -18,7 +18,15 @@ hero:
       variant: minimal
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<Aside type="note" title="AI Assistance">
+  We use AI to help write code, tests, and docs across Xalitoria projects. A human carefully reviews and tests everything before it is released.
+</Aside>
+
+<Aside type="caution" title="0.x.x Versions Can Break Things">
+  Any plugin or library on a <code>0.x.x</code> version is still in active development. Configs, commands, APIs, and saved data can change or break between updates, so always back up your server and check the changelog before updating. Once a project reaches <code>1.0.0</code> (like XaliChat), updates stay backward compatible.
+</Aside>
 
 ## Server Plugins
 
@@ -35,7 +43,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   />
   <LinkCard
     title="XaliCrates"
-    description="Physical and virtual crates with animated openings, weighted rewards, pity and milestone tracking, web editor, and plugin migrators."
+    description="Physical and virtual crates with animated openings, weighted rewards, pity guarantees and milestone rewards, a web editor, and plugin migrators."
     href="/xali-crates/"
   />
   <LinkCard
@@ -50,17 +58,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   />
   <LinkCard
     title="XaliRedeem"
-    description="Redeemable vouchers with requirement checks, command and item rewards, full-inventory overflow holding, and XaliMenu GUIs."
+    description="Redeemable vouchers with requirement checks, command and item rewards, overflow storage for full inventories, and XaliMenu GUIs."
     href="/xali-redeem/"
   />
   <LinkCard
     title="XaliRefer"
-    description="Playtime-verified player referrals, milestone bonus rewards, join-domain tracking, and period leaderboards."
+    description="Playtime-verified player referrals, milestone bonus rewards, personal join addresses (like player.example.com), and daily/weekly/monthly leaderboards."
     href="/xali-refer/"
   />
   <LinkCard
     title="XaliVote"
-    description="NuVotifier and HTTP webhook voting, cumulative milestone rewards, automatic vote parties, and network-wide sync."
+    description="NuVotifier and webhook voting, milestone rewards as total votes add up, automatic vote parties, and network-wide sync."
     href="/xali-vote/"
   />
 </CardGrid>
@@ -80,12 +88,12 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
   <LinkCard
     title="XaliUtil"
-    description="Shared Kotlin and Java libraries for Adventure messages, color codes, YAML configs, databases, Redis sync, signed proxy messages, and Folia schedulers."
+    description="Shared Kotlin and Java libraries for colors, safe placeholders, configs, databases, Redis, signed proxy messages, and Folia tasks."
     href="/xali-util/"
   />
   <LinkCard
     title="xali-gradle"
-    description="Gradle plugins for Paper, Folia, and Velocity descriptors, automatic runtime library loaders, local dev servers, and a shared version catalog."
+    description="Gradle plugins for Paper, Folia, and Velocity plugin files, auto-downloaded libraries, local test servers, and a shared version catalog."
     href="/xali-gradle/"
   />
 </CardGrid>
