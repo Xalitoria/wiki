@@ -338,6 +338,50 @@ starlight-tabs [role='tabpanel'] {
   margin-top: 0.85rem;
 }
 
+/* Connect language tabs to the example panel. */
+starlight-tabs[data-sync-key='lang'] {
+  --xali-example-border: var(--sl-color-gray-4);
+  --xali-example-bg: var(--sl-color-gray-6);
+}
+
+starlight-tabs[data-sync-key='lang'] > .tablist-wrapper {
+  border-bottom: 0;
+}
+
+starlight-tabs[data-sync-key='lang'] > .tablist-wrapper > [role='tablist'] {
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--xali-example-border);
+}
+
+starlight-tabs[data-sync-key='lang'] > .tablist-wrapper [role='tab'] {
+  min-height: 2.25rem;
+  margin-bottom: -1px;
+  padding-inline: 0.85rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom-color: var(--xali-example-border);
+  border-radius: 0.35rem 0.35rem 0 0;
+  box-shadow: none;
+}
+
+starlight-tabs[data-sync-key='lang'] > .tablist-wrapper [role='tab']:hover {
+  background-color: var(--sl-color-accent-low);
+}
+
+starlight-tabs[data-sync-key='lang'] > .tablist-wrapper [role='tab'][aria-selected='true'] {
+  background-color: var(--xali-example-bg);
+  border-color: var(--xali-example-border);
+  border-bottom-color: var(--xali-example-bg);
+}
+
+.sl-markdown-content starlight-tabs[data-sync-key='lang'] > [role='tabpanel'] {
+  margin-top: 0;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  border: 1px solid var(--xali-example-border);
+  border-top: 0;
+  border-radius: 0 0 0.45rem 0.45rem;
+  background-color: var(--xali-example-bg);
+}
+
 @media (max-width: 50rem) {
   .sl-markdown-content table:not(:where(.not-content *)) {
     display: block;

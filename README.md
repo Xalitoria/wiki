@@ -12,6 +12,8 @@ Documentation site for Xalitoria's public Paper, Folia, and Velocity plugins, ex
 
 Documentation lives alongside the source code inside each public repository's `wiki/` directory. At build time, `scripts/import-wikis.mjs` pulls every project's `wiki/*.md` pages, adds Starlight frontmatter (including direct **Edit page** links back to the source repository), rewrites intra-wiki links, converts GitHub Alerts into Starlight admonitions, and builds a single searchable static site.
 
+To show the same example in Kotlin and Java, put the two code blocks next to each other and label their fences `kotlin` and `java`. The wiki shows them as tabs and remembers which language the reader picks.
+
 ### Documented repositories
 
 - **Plugins**: `xali-chat`, `xali-menu`, `xali-crates`, `xali-friends`, `xali-playtime`, `xali-redeem`, `xali-refer`, `xali-vote`

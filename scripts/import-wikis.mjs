@@ -361,7 +361,8 @@ function escapeAttr(str) {
 function renderTabs(syncKey, items) {
   const blocks = items.map(({ label, note, content }) => {
     const body = note ? `*${note}*\n\n${content.trim()}` : content.trim();
-    return `<TabItem label="${escapeAttr(label)}">\n\n${body}\n\n</TabItem>`;
+    const icon = syncKey === 'lang' ? ` icon="seti:${label.toLowerCase()}"` : '';
+    return `<TabItem label="${escapeAttr(label)}"${icon}>\n\n${body}\n\n</TabItem>`;
   });
   return `\n<Tabs syncKey="${escapeAttr(syncKey)}">\n${blocks.join('\n')}\n</Tabs>\n`;
 }
