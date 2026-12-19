@@ -14,13 +14,15 @@ Documentation lives alongside the source code inside each public repository's `w
 
 To show the same example in Kotlin and Java, put the two code blocks next to each other and label their fences `kotlin` and `java`. The wiki shows them as tabs and remembers which language the reader picks.
 
-Kotlin and Java examples use the wiki's light and dark syntax themes. Declarations and simple values are bold. Mutable names are underlined, and static and companion members are italicized when the example shows their declarations.
+Kotlin and Java examples use the wiki's light and dark syntax themes. Declarations and simple values are bold. Annotations are platinum (a slate gray in the light theme). Mutable names are underlined, and static and companion members are italicized when the example shows their declarations.
+
+Use `yaml` or `hocon` fences for configuration examples. Both themes highlight section keys, values, comments, and MiniMessage tags.
 
 ### Documented repositories
 
 - **Plugins**: `xali-chat`, `xali-menu`, `xali-crates`, `xali-friends`, `xali-playtime`, `xali-redeem`, `xali-refer`, `xali-vote`
 - **Extensions**: `xali-menu-ext`
-- **Libraries & Build Tools**: `xali-util`, `xali-gradle`
+- **Libraries & Build Tools**: `xali-util`, `xali-gradle`, `k2wasm`
 
 ## Local development
 

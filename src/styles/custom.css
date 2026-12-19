@@ -382,8 +382,8 @@ starlight-tabs[data-sync-key='lang'] > .tablist-wrapper [role='tab'][aria-select
   background-color: var(--xali-example-bg);
 }
 
-/* Kotlin and Java examples share the wiki's light and dark palettes. */
-.expressive-code:has(pre:is([data-language='kotlin'], [data-language='java'])) {
+/* Code examples with custom light and dark syntax palettes. */
+.expressive-code:has(pre:is([data-language='kotlin'], [data-language='java'], [data-language='hocon'], [data-language='yaml'], [data-language='yml'])) {
   --ec-codeBg: #14151e;
   --ec-codeFg: #e4ddec;
   --ec-codeFontSize: 0.9rem;
@@ -393,7 +393,11 @@ starlight-tabs[data-sync-key='lang'] > .tablist-wrapper [role='tab'][aria-select
   --ec-frm-edTabBarBg: #211c2b;
 }
 
-[data-theme='light'] .expressive-code:has(pre:is([data-language='kotlin'], [data-language='java'])) {
+.expressive-code:has(pre:is([data-language='hocon'], [data-language='yaml'], [data-language='yml'])) {
+  --ec-codeBg: #0f1218;
+}
+
+[data-theme='light'] .expressive-code:has(pre:is([data-language='kotlin'], [data-language='java'], [data-language='hocon'], [data-language='yaml'], [data-language='yml'])) {
   --ec-codeBg: var(--xali-card-bg);
   --ec-codeFg: #1f2030;
   --ec-frm-edTabBarBg: #afb0d0;

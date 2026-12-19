@@ -10,7 +10,7 @@ export const PROJECTS = [
     stable: true,
     hasReleases: true,
     hasMaven: true,
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Formatted server chat, private messages, item and inventory previews, DiscordSRV support, announcements, and Velocity network chat.',
     pages: [
       'Home',
@@ -34,7 +34,7 @@ export const PROJECTS = [
     hasReleases: true,
     hasMaven: true,
     editor: { label: 'XaliMenu Web Editor', url: 'https://menu.xali.to' },
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Custom chest menus, Java 1.21.6+ dialog screens with Bedrock and older-client fallbacks, live web editor, and addon API.',
     pages: [
       'Home',
@@ -59,7 +59,7 @@ export const PROJECTS = [
     hasReleases: true,
     hasMaven: true,
     editor: { label: 'XaliCrates Web Editor', url: 'https://crate.xali.to' },
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Physical and virtual crates with animated openings, weighted rewards, pity and milestone rewards, web editor, and plugin migrators.',
     pages: [
       'Home',
@@ -84,7 +84,7 @@ export const PROJECTS = [
     stable: false,
     hasReleases: true,
     hasMaven: true,
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Cross-server friends lists, online status, /friend jump, privacy toggles, XaliMenu GUIs with resource packs, and FriendSystem migration.',
     pages: [
       'Home',
@@ -107,7 +107,7 @@ export const PROJECTS = [
     stable: false,
     hasReleases: true,
     hasMaven: true,
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Active playtime tracking with AFK filtering, daily/weekly/monthly leaderboards, Plan web stats, and Velocity network sync.',
     pages: [
       'Home',
@@ -130,7 +130,7 @@ export const PROJECTS = [
     stable: false,
     hasReleases: true,
     hasMaven: true,
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Redeemable vouchers with requirement checks, command and item rewards, full-inventory overflow storage, XaliMenu GUIs, and Java API.',
     pages: [
       'Home',
@@ -153,7 +153,7 @@ export const PROJECTS = [
     stable: false,
     hasReleases: true,
     hasMaven: true,
-    license: 'GPL-3.0 / LGPL-3.0 (API)',
+    license: 'GPL-3.0 / MPL-2.0 (API)',
     summary: 'Playtime-verified player referrals, milestone bonus rewards, custom join addresses, period leaderboards, and Velocity sync.',
     pages: [
       'Home',
@@ -217,7 +217,7 @@ export const PROJECTS = [
     stable: false,
     hasReleases: false,
     hasMaven: true,
-    license: 'LGPL-3.0',
+    license: 'MPL-2.0',
     summary: 'Shared Kotlin and Java libraries for colors, safe placeholders, configs, databases, Redis, signed proxy messages, and Folia tasks.',
     pages: [
       'Home',
@@ -238,7 +238,7 @@ export const PROJECTS = [
     stable: false,
     hasReleases: false,
     hasMaven: true,
-    license: 'LGPL-3.0',
+    license: 'MPL-2.0',
     summary: 'Gradle plugins for Paper, Folia, and Velocity plugin files, auto-downloaded libraries, local test servers, and shared versions.',
     pages: [
       'Home',
@@ -247,6 +247,26 @@ export const PROJECTS = [
       'Dev-Servers-and-Publishing',
       'Version-Catalog',
       'Troubleshooting',
+    ],
+  },
+  {
+    slug: 'k2wasm',
+    repo: 'k2wasm',
+    localDir: '../k2wasm',
+    name: 'k2wasm',
+    category: 'libraries',
+    stable: false,
+    hasReleases: false,
+    hasMaven: false,
+    license: 'MPL-2.0',
+    summary: 'Kotlin/Wasm (wasmWasi) toolchain for tiny binaries, compile-time safety checks, built-in Chasm tests, deterministic bundles, and WebAssembly Components.',
+    pages: [
+      'Home',
+      'Installation',
+      'Configuration',
+      'Safety-and-Testing',
+      'Component-Model-and-Extensions',
+      'Development-and-Troubleshooting',
     ],
   },
 ];

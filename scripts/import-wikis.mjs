@@ -245,7 +245,7 @@ function rewriteInlineLinks(line, project, validPageBases) {
 
         // Rewrite cross-repo GitHub wiki or wiki.xalitoria.com URLs into Starlight internal links.
         const ghWiki = target.match(
-          new RegExp(`^https://github\\.com/${ORG}/(xali-[a-z0-9-]+)/wiki(?:/([^#]+))?(#.+)?$`, 'i')
+          new RegExp(`^https://github\\.com/${ORG}/([a-z0-9-]+)/wiki(?:/([^#]+))?(#.+)?$`, 'i')
         );
         if (ghWiki && KNOWN_SLUGS.has(ghWiki[1].toLowerCase())) {
           const otherSlug = ghWiki[1].toLowerCase();
@@ -259,7 +259,7 @@ function rewriteInlineLinks(line, project, validPageBases) {
         }
 
         const selfWiki = target.match(
-          /^https:\/\/wiki\.xalitoria\.com\/(xali-[a-z0-9-]+)(?:\/([^#]*))?(#.+)?$/i
+          /^https:\/\/wiki\.xalitoria\.com\/([a-z0-9-]+)(?:\/([^#]*))?(#.+)?$/i
         );
         if (selfWiki && KNOWN_SLUGS.has(selfWiki[1].toLowerCase())) {
           const otherSlug = selfWiki[1].toLowerCase();

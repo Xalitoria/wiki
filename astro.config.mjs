@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { customizeConfigSyntax, hoconGrammar, yamlCodeTheme } from './scripts/config-code-theme.mjs';
 import { customizeJvmSyntax, jvmCodeTheme } from './scripts/jvm-code-theme.mjs';
 import { PROJECTS } from './scripts/projects.mjs';
 
@@ -67,8 +68,11 @@ export default defineConfig({
       ],
       expressiveCode: {
         themes: ['catppuccin-mocha', 'gruvbox-light-soft'],
-        customizeTheme: customizeJvmSyntax,
-        plugins: [jvmCodeTheme],
+        customizeTheme(theme) {
+          customizeJvmSyntax(theme);
+          customizeConfigSyntax(theme);
+        },
+        plugins: [jvmCodeTheme, yamlCodeTheme],
         styleOverrides: {
           codeFontFamily:
             "'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code Variable', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
@@ -90,8 +94,8 @@ export default defineConfig({
           },
         },
         shiki: {
+          langs: [hoconGrammar],
           langAlias: {
-            hocon: 'hcl',
             conf: 'ini',
             caddyfile: 'nginx',
           },

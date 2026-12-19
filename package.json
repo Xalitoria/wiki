@@ -2,6 +2,8 @@
   "name": "xalitoria-wiki",
   "type": "module",
   "version": "1.0.0",
+  "author": "Xalitoria",
+  "contributors": ["audizian"],
   "license": "GPL-3.0-or-later",
   "private": true,
   "scripts": {
@@ -25,6 +27,7 @@
     "@expressive-code/core": "0.44.4",
     "@tree-sitter-grammars/tree-sitter-kotlin": "1.1.0",
     "tree-sitter-java": "0.23.5",
-    "web-tree-sitter": "0.25.10"
+    "web-tree-sitter": "0.25.10",
+    "yaml": "2.9.1"
   }
 }

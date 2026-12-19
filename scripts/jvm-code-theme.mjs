@@ -5,12 +5,12 @@ import { Language, Parser } from 'web-tree-sitter';
 const palettes = {
   dark: {
     keyword: '#ae82d8', type: '#8fa9d4', global: '#85bad6', local: '#dca4cd',
-    parameter: '#d68283', function: '#e3a088', string: '#afc0e8', number: '#e3c17d',
+    parameter: '#d68283', function: '#e3a088', annotation: '#e5e4e2', string: '#afc0e8', number: '#e3c17d',
     literal: '#efaab9', comment: '#909fba', text: '#e4ddec',
   },
   light: {
     keyword: '#401863', type: '#234777', global: '#13536d', local: '#74296f',
-    parameter: '#8c2739', function: '#773c0e', string: '#344954', number: '#604216',
+    parameter: '#8c2739', function: '#773c0e', annotation: '#454857', string: '#344954', number: '#604216',
     literal: '#7e2844', comment: '#444e65', text: '#1f2030',
   },
 };
@@ -41,7 +41,8 @@ export function customizeJvmSyntax(theme) {
   const rules = [
     ['text', '', ['keyword.operator', 'punctuation', 'meta.import', 'entity.name.package']],
     ['keyword', 'bold', ['keyword.control', 'keyword.hard', 'keyword.soft', 'storage.modifier', 'storage.type.primitive']],
-    ['type', 'bold', ['entity.name.type', 'entity.other.inherited-class', 'storage.type', 'entity.name.type.annotation']],
+    ['type', 'bold', ['entity.name.type', 'entity.other.inherited-class', 'storage.type']],
+    ['annotation', '', ['entity.name.type.annotation', 'storage.type.annotation', 'punctuation.definition.annotation']],
     ['function', '', ['entity.name.function']],
     ['parameter', '', ['variable.parameter']],
     ['string', '', ['string', 'punctuation.definition.string']],
@@ -76,6 +77,7 @@ const parameterDeclarations = new Set([
   'catch_formal_parameter', 'class_parameter', 'formal_parameter', 'parameter', 'spread_parameter',
 ]);
 const memberScopes = new Set(['annotation_type_body', 'class_body', 'enum_body', 'interface_body']);
+const annotations = new Set(['annotation', 'file_annotation', 'marker_annotation']);
 const booleanLiterals = new Set(['true', 'false', 'null', 'null_literal']);
 const numericLiterals = new Set([
   'binary_integer_literal', 'decimal_floating_point_literal', 'decimal_integer_literal',
@@ -101,6 +103,8 @@ export async function jvmTokenStyles(language, code) {
     const references = [];
 
     function mark(node, style) {
+      // An annotation's name is also a type or a reference; the annotation style wins.
+      if (tokens.get(node?.startIndex)?.role === 'annotation') return;
       if (node && !node.isMissing && node.startPosition.row === node.endPosition.row) {
         tokens.set(node.startIndex, { node, ...style });
       }
@@ -120,7 +124,14 @@ export async function jvmTokenStyles(language, code) {
       const parentType = node.parent?.type;
       const inCompanion = node.type === 'companion_object' || companion && !typeDeclarations.has(node.type);
 
-      if (typeDeclarations.has(node.type) || node.type === 'companion_object') {
+      if (annotations.has(node.type)) {
+        // Java names the annotation with an identifier; Kotlin with a user type, possibly inside a constructor call.
+        const nameType = node.children.find(child => child.type === 'user_type')
+          ?? node.children.find(child => child.type === 'constructor_invocation')?.children.find(child => child.type === 'user_type');
+        const names = nameType ? nameType.children.filter(child => child.type === 'identifier')
+          : node.children.filter(child => child.type === 'identifier');
+        for (const child of [...node.children.filter(child => child.type === '@'), ...names]) mark(child, { role: 'annotation' });
+      } else if (typeDeclarations.has(node.type) || node.type === 'companion_object') {
         declare(name, parentScope, { role: 'type', bold: true, italic: node.type === 'companion_object' });
       } else if (callables.has(node.type)) {
         declare(name, parentScope, {

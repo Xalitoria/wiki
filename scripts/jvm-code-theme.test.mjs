@@ -61,3 +61,23 @@ class Welcome {
     ['local', false, true],
   ]);
 });
+
+test('Kotlin and Java style annotation names and the at sign, not their arguments', async () => {
+  const kotlin = await stylesByName('kotlin', `
+@file:JvmName("X")
+@Suppress("x")
+class Welcome(@field:Json val name: Int) {
+    @Volatile var seen: Int = 0
+}`);
+  assert.deepEqual(kotlin.get('@'), Array(4).fill({ role: 'annotation' }));
+  for (const name of ['JvmName', 'Suppress', 'Json', 'Volatile']) assert.deepEqual(kotlin.get(name), [{ role: 'annotation' }]);
+  assert.deepEqual(kotlin.get('Int'), [{ role: 'type', bold: true }, { role: 'type', bold: true }]);
+
+  const java = await stylesByName('java', `
+@Suppress("x")
+class Welcome {
+    @Override public String toString() { return Other.NAME; }
+}`);
+  assert.deepEqual(java.get('@'), Array(2).fill({ role: 'annotation' }));
+  for (const name of ['Suppress', 'Override']) assert.deepEqual(java.get(name), [{ role: 'annotation' }]);
+});
