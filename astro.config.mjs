@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { customizeJvmSyntax, jvmCodeTheme } from './scripts/jvm-code-theme.mjs';
 import { PROJECTS } from './scripts/projects.mjs';
 
 function buildSidebar() {
@@ -66,6 +67,8 @@ export default defineConfig({
       ],
       expressiveCode: {
         themes: ['catppuccin-mocha', 'gruvbox-light-soft'],
+        customizeTheme: customizeJvmSyntax,
+        plugins: [jvmCodeTheme],
         styleOverrides: {
           codeFontFamily:
             "'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code Variable', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",

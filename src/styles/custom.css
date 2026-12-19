@@ -382,6 +382,23 @@ starlight-tabs[data-sync-key='lang'] > .tablist-wrapper [role='tab'][aria-select
   background-color: var(--xali-example-bg);
 }
 
+/* Kotlin and Java examples share the wiki's light and dark palettes. */
+.expressive-code:has(pre:is([data-language='kotlin'], [data-language='java'])) {
+  --ec-codeBg: #14151e;
+  --ec-codeFg: #e4ddec;
+  --ec-codeFontSize: 0.9rem;
+  --ec-codeLineHt: 1.7;
+  --ec-frm-edBg: var(--ec-codeBg);
+  --ec-frm-edActTabBg: var(--ec-codeBg);
+  --ec-frm-edTabBarBg: #211c2b;
+}
+
+[data-theme='light'] .expressive-code:has(pre:is([data-language='kotlin'], [data-language='java'])) {
+  --ec-codeBg: var(--xali-card-bg);
+  --ec-codeFg: #1f2030;
+  --ec-frm-edTabBarBg: #afb0d0;
+}
+
 @media (max-width: 50rem) {
   .sl-markdown-content table:not(:where(.not-content *)) {
     display: block;
