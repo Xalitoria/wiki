@@ -1,22 +1,29 @@
 # Xalitoria Wiki
 
-Documentation site for Xalitoria's public Paper, Folia, and Velocity plugins, extensions, and Kotlin libraries, built with [Astro Starlight](https://starlight.astro.build/) and hosted on GitHub Pages at **https://wiki.xalitoria.com**.
+Documentation site for Xalitoria's public Paper, Folia, and Velocity plugins, extensions, and Kotlin libraries. It is built with [Astro Starlight](https://starlight.astro.build/) and hosted on GitHub Pages at **https://wiki.xalitoria.com**.
 
 > [!NOTE]
 > **AI assistance:** We use AI to help write code, tests, and docs across Xalitoria projects. A human carefully reviews and tests everything before it is released.
 
 > [!WARNING]
-> **0.x.x versions can break things:** Any plugin or library on a `0.x.x` version is still in active development. Configs, commands, APIs, and saved data can change or break between updates, so always back up your server and check the changelog before updating. Once a project reaches `1.0.0` (like XaliChat), updates stay backward compatible.
+> **0.x.x — Early Development:** Any plugin or library on a `0.x.x` version is still in active development. Configs, commands, APIs, and saved data can change or break between updates. Always back up your server (or pin your library version) and check the release notes before updating. Once a project reaches `1.0.0` (like XaliChat), we keep configs and saved data compatible within the same major version.
 
 ## How it works
 
-Documentation lives alongside the source code inside each public repository's `wiki/` directory. At build time, `scripts/import-wikis.mjs` pulls every project's `wiki/*.md` pages, adds Starlight frontmatter (including direct **Edit page** links back to the source repository), rewrites intra-wiki links, converts GitHub Alerts into Starlight admonitions, and builds a single searchable static site.
+Each project stores its docs in its own `wiki/` folder next to its source code. Building the site happens in two steps:
 
-To show the same example in Kotlin and Java, put the two code blocks next to each other and label their fences `kotlin` and `java`. The wiki shows them as tabs and remembers which language the reader picks.
+1. `scripts/import-wikis.mjs` pulls every project's `wiki/*.md` pages and prepares them as Markdown/MDX files. It adds Starlight frontmatter (the page settings block at the top of each file, including **Edit page** links), rewrites wiki links, and turns GitHub Alerts into Starlight admonitions (colored callout boxes).
+2. Astro compiles those prepared pages into a single searchable static website.
 
-Kotlin and Java examples use the wiki's light and dark syntax themes. Declarations and simple values are bold. Annotations are platinum (a slate gray in the light theme). Mutable names are underlined, and static and companion members are italicized when the example shows their declarations.
+To show the same code example in Kotlin and Java, place the two code blocks right next to each other and label their fences (the ```` ``` ```` lines around each code block) `kotlin` and `java`. The site turns them into tabs and remembers whichever language the reader picks.
 
-Use `yaml` or `hocon` fences for configuration examples. Both themes highlight section keys, values, comments, and MiniMessage tags.
+Kotlin and Java blocks use the site's light and dark syntax themes:
+- Declarations and simple values are bold.
+- Annotations are light gray (slate gray in the light theme).
+- Mutable names are underlined.
+- Static and companion members are italicized when their declarations are shown.
+
+Use `yaml` or `hocon` fences for config examples. Both themes highlight keys, values, comments, and MiniMessage tags.
 
 ### Documented repositories
 
@@ -26,16 +33,40 @@ Use `yaml` or `hocon` fences for configuration examples. Both themes highlight s
 
 ## Local development
 
+### Prerequisites
+
+- **Node.js** `22+` (with its bundled **npm**)
+- **Git** (needed to fetch docs from GitHub during remote imports)
+
+Install packages and start the local preview server:
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-`npm run dev` fetches the latest `wiki/` files from each public GitHub repository before starting the Astro dev server. If you have sibling repository checkouts locally next to this directory, run `npm run dev:local` (or `npm run build:local`) to import directly from disk instead.
+Open **http://localhost:4321** in your browser to preview the site.
+
+`npm run dev` downloads the latest `wiki/` files from each public GitHub repository first. If you already have the repositories checked out on your machine, use `npm run dev:local` or `npm run build:local` to import straight from disk instead. Local mode expects this folder layout relative to `wiki/`:
+
+```text
+parent-folder/
+├── k2wasm/wiki/            # ../../k2wasm/wiki/ from wiki/
+└── workspace/
+    ├── chat/wiki/          # ../chat/wiki/ from wiki/
+    ├── menu/wiki/          # ../menu/wiki/ from wiki/
+    ├── ...                 # sibling plugin, extension, and library folders
+    └── wiki/               # this repository
+```
 
 ## Deployment
 
-Pushing to `main`, dispatching the `wiki-updated` event, triggering **Deploy Wiki** manually, or waiting for the scheduled 6-hour refresh runs `.github/workflows/deploy.yml` and publishes `dist/` to GitHub Pages.
+The workflow `.github/workflows/deploy.yml` builds `dist/` and publishes it to GitHub Pages whenever any of these happen:
+
+- Someone pushes to `main`.
+- Another repo sends a `wiki-updated` event.
+- A maintainer runs the manual workflow (**GitHub Actions** -> **Deploy Wiki** -> **Run workflow**).
+- The automatic 6-hour scheduled refresh runs.
 
 Custom domain (`public/CNAME`):
 
@@ -45,4 +76,4 @@ Custom domain (`public/CNAME`):
 
 ## License
 
-Copyright (C) 2026 Xalitoria. Licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`), see [`LICENSE`](LICENSE).
+Copyright (C) 2026 Xalitoria. Licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [`LICENSE`](LICENSE).

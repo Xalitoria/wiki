@@ -701,9 +701,14 @@ function escapeMdxProse(markdown) {
 }
 
 function buildPreReleaseBanner(project) {
+  const message =
+    project.category === 'libraries'
+      ? `**${project.name}** is still on a \`0.x.x\` version. APIs, config options, and behavior can change or break between updates — pin your version, back up your project, and check the release notes before updating.`
+      : `**${project.name}** is still on a \`0.x.x\` version. Configs, commands, APIs, and saved data can change or break between updates — always back up your server and check the release notes before updating.`;
+
   return [
     ':::caution[0.x.x — Early Development]',
-    `**${project.name}** is still on a \`0.x.x\` version. Configs, commands, APIs, and saved data can change or break between updates — always back up your server and check the changelog before updating.`,
+    message,
     ':::',
   ].join('\n');
 }
@@ -724,10 +729,13 @@ function buildProjectLinksBar(project) {
     links.push({ label: 'Releases', href: `${repoUrl}/releases` });
   }
   if (project.hasMaven) {
-    links.push({ label: 'Maven Artifacts', href: 'https://maven.xali.host/releases' });
+    links.push({ label: 'Maven Packages', href: 'https://maven.xali.host/releases' });
   }
   links.push({ label: 'Issues', href: `${repoUrl}/issues` });
-  if (project.license) {
+  if (project.hasApiLicense || project.license?.includes('MPL-2.0 (API)')) {
+    links.push({ label: 'Plugin License: GPL-3.0-or-later', href: `${repoUrl}/blob/main/LICENSE` });
+    links.push({ label: 'API License: MPL-2.0', href: `${repoUrl}/blob/main/api/LICENSE` });
+  } else if (project.license) {
     links.push({ label: `License: ${project.license}`, href: `${repoUrl}/blob/main/LICENSE` });
   }
 
