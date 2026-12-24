@@ -27,7 +27,7 @@ Use `yaml` or `hocon` fences for config examples. Both themes highlight keys, va
 
 ### Documented repositories
 
-- **Plugins**: `xali-chat`, `xali-menu`, `xali-crates`, `xali-friends`, `xali-playtime`, `xali-redeem`, `xali-refer`, `xali-vote`
+- **Plugins**: `xali-chat`, `xali-menu`, `xali-crates`, `xali-friends`, `xali-playtime`, `xali-redeem`, `xali-refer`, `xali-vote`, `uppercut`
 - **Extensions**: `xali-menu-ext`
 - **Libraries & Build Tools**: `xali-util`, `xali-gradle`, `k2wasm`
 
