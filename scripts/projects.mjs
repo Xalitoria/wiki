@@ -283,8 +283,8 @@ export const PROJECTS = [
     name: 'k2wasm',
     category: 'libraries',
     stable: false,
-    hasReleases: false,
-    hasMaven: false,
+    hasReleases: true,
+    hasMaven: true,
     license: 'MPL-2.0',
     summary: 'Build tiny, fast WebAssembly programs in Kotlin with built-in safety checks and tests, repeatable builds, and WebAssembly Component support.',
     pages: [
